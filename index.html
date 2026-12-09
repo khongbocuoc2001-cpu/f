@@ -2344,6 +2344,10 @@ body.theme-dark .gamification-header-bar{background:linear-gradient(135deg,rgba(
   <!-- ============ MANAGE VIEW ============ -->
   <section class="view" id="view-manage">
     <div class="filters"><input type="text" id="mg-search" placeholder="Tìm kiếm từ vựng..."><select id="mg-topic"></select></div>
+    <div id="mg-topic-tools" style="display:none; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-outline" id="mg-rename-topic-btn">✏️ Đổi tên List này</button>
+      <button class="btn btn-bad" id="mg-delete-topic-btn">🗑️ Xóa List này</button>
+    </div>
     <div class="word-list" id="mg-list"></div>
   </section>
 
@@ -5770,7 +5774,13 @@ function getCurrentClassData() {
 function getWordsOfClass(cName) {
   const cData = state.classes[cName];
   if (!cData) return [];
-  const activeDefaults = DEFAULT_WORDS.filter(w => !(cData.deletedDefaultIds || []).includes(w.id));
+  let activeDefaults = DEFAULT_WORDS.filter(w => !(cData.deletedDefaultIds || []).includes(w.id));
+  /* Đổi tên List: từ mặc định nằm trong code (không sửa trực tiếp được) nên tên mới
+     được lưu ở cData.topicRenames { "tên gốc": "tên mới" } và áp dụng tại đây. */
+  const tr = cData.topicRenames;
+  if (tr && typeof tr === "object" && Object.keys(tr).length) {
+    activeDefaults = activeDefaults.map(w => (tr[w.topic] ? { ...w, topic: tr[w.topic] } : w));
+  }
   return activeDefaults.concat(cData.customWords || []);
 }
 
@@ -13065,6 +13075,87 @@ function renderProgress() {
   }
 }
 
+/* =========================================================
+   ĐỔI TÊN / XÓA LIST TỪ VỰNG (dùng chung cho CMS và mục Quản Lý từ vựng)
+   ========================================================= */
+const TOPIC_KEYED_MAPS = ["timedListRewards","timedMinSplitCounts","timedSplitRewards","qzFullRewards","qzSplitRewards","qzMinCounts","qzThresholds","pyFullRewards","pySplitRewards","pyMinCounts","pyThresholds","pyRestartThresholds"];
+
+function isTeacherUnlockedNow() {
+  const dash = document.getElementById("teacher-dashboard");
+  return !!(dash && dash.style.display !== "none");
+}
+
+function persistTopicChange() {
+  saveState();
+  try { pushSharedConfigNow().catch(() => {}); } catch (e) {}
+}
+
+function renameTopicInCurrentClass(oldT, newT) {
+  newT = String(newT || "").trim();
+  if (!oldT || oldT === "all" || !newT) { alert("Nhập đủ tên cũ và tên mới!"); return false; }
+  if (oldT === newT) { alert("Tên mới trùng tên cũ!"); return false; }
+  const cData = getCurrentClassData();
+  const exists = topicList().includes(newT);
+  if (exists && !confirm(`List "${newT}" đã tồn tại. Gộp toàn bộ từ của "${oldT}" vào "${newT}"?`)) return false;
+
+  /* Từ tự thêm: đổi trực tiếp */
+  cData.customWords.forEach(w => { if (w.topic === oldT) w.topic = newT; });
+
+  /* Từ mặc định: ghi nhận đổi tên theo từng lớp (xử lý cả trường hợp đổi tên nhiều lần liên tiếp) */
+  if (!cData.topicRenames || typeof cData.topicRenames !== "object") cData.topicRenames = {};
+  let touched = false;
+  Object.keys(cData.topicRenames).forEach(k => { if (cData.topicRenames[k] === oldT) { cData.topicRenames[k] = newT; touched = true; } });
+  if (!touched && DEFAULT_WORDS.some(w => w.topic === oldT)) cData.topicRenames[oldT] = newT;
+
+  /* Chuyển cấu hình riêng của list (Trúc, ngưỡng...) sang tên mới */
+  TOPIC_KEYED_MAPS.forEach(m => {
+    const mp = cData[m];
+    if (mp && Object.prototype.hasOwnProperty.call(mp, oldT)) {
+      if (!Object.prototype.hasOwnProperty.call(mp, newT)) mp[newT] = mp[oldT];
+      delete mp[oldT];
+    }
+  });
+  (cData.videos || []).forEach(v => { if (v && v.supportTopic === oldT) v.supportTopic = newT; });
+  const oldKey = `${state.currentClassName}_${oldT}`, newKey = `${state.currentClassName}_${newT}`;
+  if (state.timedBest && state.timedBest[oldKey] !== undefined) {
+    if (state.timedBest[newKey] === undefined) state.timedBest[newKey] = state.timedBest[oldKey];
+    delete state.timedBest[oldKey];
+  }
+  const subs = state.timedSubmissions && state.timedSubmissions[state.currentClassName];
+  if (subs && subs[oldT] !== undefined) {
+    if (subs[newT] === undefined) subs[newT] = subs[oldT];
+    delete subs[oldT];
+  }
+  persistTopicChange();
+  return true;
+}
+
+function deleteTopicInCurrentClass(topic) {
+  if (!topic || topic === "all") { alert("Chọn List cần xóa!"); return false; }
+  const words = allWords().filter(w => w.topic === topic);
+  if (words.length === 0) { alert("List này không còn từ vựng nào!"); return false; }
+  if (!confirm(`Bạn có chắc chắn muốn xóa toàn bộ List "${topic}" (${words.length} từ) khỏi lớp "${state.currentClassName}"? Thao tác này KHÔNG THỂ hoàn tác!`)) return false;
+
+  const cData = getCurrentClassData();
+  cData.customWords = cData.customWords.filter(w => w.topic !== topic);
+  if (!Array.isArray(cData.deletedDefaultIds)) cData.deletedDefaultIds = [];
+  const customIds = new Set();
+  words.forEach(w => { if (DEFAULT_WORDS.some(d => d.id === w.id) && !cData.deletedDefaultIds.includes(w.id)) cData.deletedDefaultIds.push(w.id); });
+  TOPIC_KEYED_MAPS.forEach(m => { if (cData[m]) delete cData[m][topic]; });
+  (cData.videos || []).forEach(v => { if (v && v.supportTopic === topic) v.supportTopic = ""; });
+  const timedBestKey = `${state.currentClassName}_${topic}`;
+  if (state.timedBest) delete state.timedBest[timedBestKey];
+  if (state.timedSubmissions && state.timedSubmissions[state.currentClassName]) delete state.timedSubmissions[state.currentClassName][topic];
+  persistTopicChange();
+  return true;
+}
+
+function refreshAfterTopicChange() {
+  try { renderManage(); } catch (e) {}
+  try { if (isTeacherUnlockedNow()) renderTeacherCMS(); } catch (e) {}
+  ["fc-topic","qz-topic","py-topic","tm-topic","wc-topic"].forEach(id => { const el = document.getElementById(id); if (el) fillTopicSelect(el); });
+}
+
 function renderManage() {
   const mgSearch = document.getElementById("mg-search");
   const mgTopicSel = document.getElementById("mg-topic");
@@ -13072,6 +13163,8 @@ function renderManage() {
   if (!mgList) return;
 
   fillTopicSelect(mgTopicSel, true, false);
+  const mgTools = document.getElementById("mg-topic-tools");
+  if (mgTools) mgTools.style.display = (isTeacherUnlockedNow() && mgTopicSel && mgTopicSel.value !== "all") ? "flex" : "none";
   const q = (mgSearch ? mgSearch.value : "").trim().toLowerCase();
   const topic = mgTopicSel ? mgTopicSel.value : "all";
 
@@ -13103,6 +13196,22 @@ function renderManage() {
 function initManageHandlers() {
   document.getElementById("mg-search")?.addEventListener("input", renderManage);
   document.getElementById("mg-topic")?.addEventListener("change", renderManage);
+  document.getElementById("mg-rename-topic-btn")?.addEventListener("click", () => {
+    const t = document.getElementById("mg-topic").value;
+    if (!t || t === "all") return alert("Hãy chọn 1 List cụ thể để đổi tên!");
+    const nn = prompt(`Đổi tên List "${t}" thành:`, t);
+    if (nn === null) return;
+    if (renameTopicInCurrentClass(t, nn)) {
+      const sel = document.getElementById("mg-topic");
+      refreshAfterTopicChange();
+      if (sel && Array.from(sel.options).some(o => o.value === nn.trim())) { sel.value = nn.trim(); renderManage(); }
+      alert("Đổi tên List thành công!");
+    }
+  });
+  document.getElementById("mg-delete-topic-btn")?.addEventListener("click", () => {
+    const t = document.getElementById("mg-topic").value;
+    if (deleteTopicInCurrentClass(t)) { refreshAfterTopicChange(); alert(`Đã xóa List "${t}" thành công!`); }
+  });
   document.getElementById("pg-reset")?.addEventListener("click", () => {
     if (confirm("Xóa toàn bộ tiến độ học từ vựng?")) {
       state.learned = {};
@@ -13124,6 +13233,7 @@ function autoUnlockTeacherDashboard() {
     authBox.style.display = "none";
     dash.style.display = "block";
     renderTeacherCMS();
+    try { renderManage(); } catch (e) {}
   }
 }
 
@@ -13140,6 +13250,7 @@ function initTeacherCMSHandlers() {
   document.getElementById("teacher-logout-btn")?.addEventListener("click", () => {
     document.getElementById("teacher-dashboard").style.display = "none";
     document.getElementById("teacher-auth-box").style.display = "block";
+    try { renderManage(); } catch (e) {}
   });
 
   /* JSON Backup Export & Import */
@@ -13223,64 +13334,18 @@ function initTeacherCMSHandlers() {
   document.getElementById("rename-topic-btn")?.addEventListener("click", () => {
     const oldT = document.getElementById("rename-topic-select").value;
     const newT = document.getElementById("rename-topic-new").value.trim();
-    if (!oldT || !newT) return alert("Nhập đủ tên cũ và tên mới!");
-
-    const cData = getCurrentClassData();
-    cData.customWords.forEach(w => { if (w.topic === oldT) w.topic = newT; });
-    saveState();
-    renderTeacherCMS();
-    alert("Đổi tên List thành công!");
+    if (renameTopicInCurrentClass(oldT, newT)) {
+      document.getElementById("rename-topic-new").value = "";
+      refreshAfterTopicChange();
+      alert("Đổi tên List thành công!");
+    }
   });
 
   /* Delete Topic / List */
   document.getElementById("delete-topic-select")?.addEventListener("change", updateDeleteTopicInfo);
-
   document.getElementById("delete-topic-btn")?.addEventListener("click", () => {
     const topic = document.getElementById("delete-topic-select").value;
-    if (!topic) return alert("Chọn List cần xóa!");
-
-    const wCount = allWords().filter(w => w.topic === topic).length;
-    if (wCount === 0) return alert("List này không còn từ vựng nào!");
-
-    if (!confirm(`Bạn có chắc chắn muốn xóa toàn bộ List "${topic}" (${wCount} từ) khỏi lớp "${state.currentClassName}"? Thao tác này KHÔNG THỂ hoàn tác!`)) return;
-
-    const cData = getCurrentClassData();
-
-    /* Xóa từ tự thêm thuộc list này */
-    cData.customWords = cData.customWords.filter(w => w.topic !== topic);
-
-    /* Ẩn các từ mặc định thuộc list này khỏi lớp hiện tại */
-    if (!Array.isArray(cData.deletedDefaultIds)) cData.deletedDefaultIds = [];
-    DEFAULT_WORDS.forEach(w => {
-      if (w.topic === topic && !cData.deletedDefaultIds.includes(w.id)) {
-        cData.deletedDefaultIds.push(w.id);
-      }
-    });
-
-    /* Dọn dẹp cấu hình điểm Trúc riêng, số từ tối thiểu riêng, kỷ lục & bảng xếp hạng Thử Thách Thời Gian của list này */
-    if (cData.timedListRewards) delete cData.timedListRewards[topic];
-    if (cData.timedMinSplitCounts) delete cData.timedMinSplitCounts[topic];
-    if (cData.timedSplitRewards) delete cData.timedSplitRewards[topic];
-    if (cData.qzFullRewards) delete cData.qzFullRewards[topic];
-    if (cData.qzSplitRewards) delete cData.qzSplitRewards[topic];
-    if (cData.qzMinCounts) delete cData.qzMinCounts[topic];
-    if (cData.qzThresholds) delete cData.qzThresholds[topic];
-    if (cData.pyFullRewards) delete cData.pyFullRewards[topic];
-    if (cData.pySplitRewards) delete cData.pySplitRewards[topic];
-    if (cData.pyMinCounts) delete cData.pyMinCounts[topic];
-    if (cData.pyThresholds) delete cData.pyThresholds[topic];
-    if (cData.pyRestartThresholds) delete cData.pyRestartThresholds[topic];
-    /* Video nào đang dùng list này làm "list từ vựng hỗ trợ" thì gỡ liên kết để không bị treo. */
-    (cData.videos || []).forEach(v => { if (v && v.supportTopic === topic) v.supportTopic = ""; });
-    const timedBestKey = `${state.currentClassName}_${topic}`;
-    if (state.timedBest) delete state.timedBest[timedBestKey];
-    if (state.timedSubmissions && state.timedSubmissions[state.currentClassName]) {
-      delete state.timedSubmissions[state.currentClassName][topic];
-    }
-
-    saveState();
-    renderTeacherCMS();
-    alert(`Đã xóa List "${topic}" thành công!`);
+    if (deleteTopicInCurrentClass(topic)) { refreshAfterTopicChange(); alert(`Đã xóa List "${topic}" thành công!`); }
   });
 
   /* Customize Theme */
@@ -18027,9 +18092,13 @@ window.addEventListener("DOMContentLoaded", () => {
     if(r&&r.ok){st.mode="";apply(r);draw();bounce(i);pop(i,"🌟 -"+r.minutes+"p");toast("Bón Phân Bón Tri Thức thành công! Cây chín sớm hơn "+r.minutes+" phút 🌟","success");}
     else{toast(ERR_FERT[r&&r.error]||"Không bón được");if(r&&r.fused!=null)apply(r);st.mode="";draw();}});}
   var ERR_BK={no_bamboo:"Không đủ Trúc để mua Sổ Hộ Nghèo",already_have_book:"Bạn đã có Sổ Hộ Nghèo rồi",max_level:"Bạn đã đạt cấp nông dân tối đa",bad_auth:"Không xác thực được"};
-  function buyBookCall(){return call("farm_buy_book_p",{}).then(function(r){
+  function buyBookCall(){
+    /* Đẩy Trúc đang chờ đồng bộ lên server TRƯỚC khi mua: server tự đọc số Trúc trong DB, nếu Trúc mới kiếm chưa kịp lưu thì sẽ báo thiếu dù máy học viên hiển thị đủ. */
+    var pre=Promise.resolve();try{if(typeof pushProgressToServerNow==="function")pre=Promise.resolve(pushProgressToServerNow()).catch(function(){});}catch(e){}
+    return pre.then(function(){return call("farm_buy_book_p",{});}).then(function(r){
     if(r&&r.ok){apply(r);draw();refreshPouch();toast("📕 Đã mua Sổ Hộ Nghèo (-"+r.cost+" Trúc)! Giờ bạn có thể nâng cấp nông dân","success");}
-    else{toast(ERR_BK[r&&r.error]||"Không mua được sổ");load("",true);}});}
+    else if(r&&r.error==="no_bamboo"){toast("Máy chủ ghi nhận bạn có "+Math.floor(r.pouch||0)+" 🎋, cần "+(r.need||st.cfg.lv_cost)+" 🎋. Hãy tải lại trang rồi thử lại nhé");refreshPouch();load("",true);}
+    else{toast(ERR_BK[r&&r.error]||"Không mua được sổ"+(r&&r.error?" ("+r.error+")":""));load("",true);}});}
   function buyGuardCall(k){var g=guardCfg(k);return call("farm_buy_guard_p",{p_kind:k}).then(function(r){
     if(r&&r.ok){st.mgd=r.gd;st.mgu=r.gu;if(!st.t){st.gd=r.gd;st.gu=r.gu;st.pouch=r.pouch;}draw();refreshPouch();
       feedText((k===2?"🐕 ":"🧑‍🌾 ")+myName()+" vừa "+(k===2?"nuôi Chó Giữ Vườn":"dựng Bù Nhìn")+" canh nông trại! Ai định hái trộm thì coi chừng nha 😆");
@@ -18100,7 +18169,7 @@ window.addEventListener("DOMContentLoaded", () => {
     h+='<div class="fm-sec p"><h4>🏛️ Xóa Đói Giảm Nghèo 💖</h4>';
     if(st.lv>=C.lv_max)h+='<p>🏆 Bạn đã đạt cấp nông dân tối đa. Giỏi quá đi! 🎉</p>';
     else if(st.bk>0)h+='<p>📕 Bạn đã có <b>Sổ Hộ Nghèo</b>! Bấm vào sổ để thử nâng lên <b>cấp '+(st.lv+1)+' · '+esc(lvName(st.lv+1))+'</b> (mỗi sổ dùng 1 lần).</p><button id="fm-up" class="fm-bookbtn" aria-label="Dùng Sổ Hộ Nghèo để nâng cấp"><i class="fm-bk">📕</i><i class="fm-sp s1">✨</i><i class="fm-sp s2">⭐</i><i class="fm-sp s3">✨</i>Bấm vào sổ để nâng cấp!</button>';
-    else h+='<p>Mua <b>Sổ Hộ Nghèo</b> để được quyền thử nâng cấp nông dân. Mỗi lần thử cần 1 sổ.</p><div style="text-align:center;margin-top:8px"><button id="fm-book" class="fm-btn"'+(pc>=C.lv_cost?"":" disabled")+'>📕 Mua Sổ Hộ Nghèo · -'+C.lv_cost+' 🎋</button></div>';
+    else h+='<p>Mua <b>Sổ Hộ Nghèo</b> để được quyền thử nâng cấp nông dân. Mỗi lần thử cần 1 sổ.</p><div style="text-align:center;margin-top:8px"><button id="fm-book" class="fm-btn"'+'>📕 Mua Sổ Hộ Nghèo · -'+C.lv_cost+' 🎋</button></div>';
     h+='</div>';
     /* Bảo vệ vườn */
     var on=guardOn(st.mgd,st.mgu),cur=on?guardCfg(st.mgd):null;
