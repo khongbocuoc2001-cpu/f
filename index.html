@@ -2761,7 +2761,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261209d"; /* [09/12] + Boss Lớp v2 (Sao Bản Mệnh + Xà Phu) + Bảng Tin tách riêng */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261209e"; /* [09/12] Boss Lớp v2 (Sao Bản Mệnh + Xà Phu, luật chơi có bảng tra cứu) + Bảng Tin tách riêng */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -18586,12 +18586,28 @@ window.addEventListener("DOMContentLoaded", () => {
 .bt-sky.xp{--sc:#b48cff;background:radial-gradient(120% 80% at 50% 35%,#3a1a6aee,#0a0418ee 70%)}
 .bt-sky .rg{position:absolute;left:50%;top:40%;width:min(80vw,340px);aspect-ratio:1}
 .bt-sky .rg i{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:22px;color:#ffd36b;text-shadow:0 0 10px #ffd36b}
+.bz-h5{margin:16px 0 6px;font:800 15px "Baloo 2",system-ui;color:var(--gd)}
+.bz-tbl{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:12.5px;line-height:1.45;color:#e9e3ff}
+.bz-tbl th{text-align:left;font:800 11.5px "Baloo 2",system-ui;color:var(--gd);padding:2px 6px}
+.bz-tbl td{background:#ffffff0e;padding:6px 7px;vertical-align:top}
+.bz-tbl td:first-child{border-radius:12px 0 0 12px}.bz-tbl td:last-child{border-radius:0 12px 12px 0}
+.bz-tbl td b{color:#fff}
+.bz-eb{margin-top:6px;padding:9px 11px;border-radius:16px;background:#ffffff0c;border-left:4px solid var(--ecc,#ffd36b)}
+.bz-eb>b{display:block;font:800 14px "Baloo 2",system-ui;color:#fff;margin-bottom:3px}
+.bz-eb p{margin:2px 0;font-size:12.5px;line-height:1.5;color:#e9e3ff}
+.bz-eb u{text-decoration:none;font-weight:800;color:var(--gd)}
+.bz-sk{margin-top:6px;padding:8px 11px;border-radius:16px;background:#ffffff0c;border-left:4px solid var(--ecc,#ffd36b)}
+.bz-sk b{display:block;font:800 13.5px "Baloo 2",system-ui;color:#fff}
+.bz-sk i{display:block;font-style:normal;font:800 12.5px "Baloo 2",system-ui;color:var(--gd)}
+.bz-sk span{display:block;font-size:12.5px;line-height:1.5;color:#e9e3ff}
+.bz-tn{margin:4px 2px 0;font-size:12px;line-height:1.5;color:var(--mut)}
+.bz-tn b{color:#fff}
 @keyframes bz-spin{to{transform:rotate(360deg)}}
 @keyframes bz-pin{from{transform:scale(.6) translateY(30px);opacity:0}}
 @media (max-height:640px){.bt-qp{min-height:48px;margin:2px 0 6px}.bt-qp .hz{font-size:36px}.bt-op button{min-height:48px}.bt-me{width:58px;height:58px;font-size:34px}}
 @media (prefers-reduced-motion:reduce){#boss-root *,#bs-bt *{animation:none!important;transition:none!important}}
 </style>
-<!-- BOSS:SCRIPT (v2 · 09/12/2026: + ⭐ Sao Bản Mệnh & ⛎ Xà Phu) — 🐉 Boss Lớp Hằng Tuần. RPC: boss_get_p / boss_start_p / boss_end_p / boss_sacrifice_p (file sql_BOSS_LOP_v1.sql).
+<!-- BOSS:SCRIPT (v2.1 · 09/12/2026: + ⭐ Sao Bản Mệnh & ⛎ Xà Phu, bảng tra cứu trong Luật chơi) — 🐉 Boss Lớp Hằng Tuần. RPC: boss_get_p / boss_start_p / boss_end_p / boss_sacrifice_p (file sql_BOSS_LOP_v1.sql).
      Mỗi lượt chỉ 2 lệnh gọi nhỏ; câu hỏi + hiệu ứng chạy hoàn toàn trên máy. Hàm bossSim() PHẢI giống hệt boss_sim() trong SQL.
      Phụ thuộc hàm gốc: getLocalAccounts, showToast, allWords, getSpiritAnimalById, calcLevelDetails, getTotalCharm, addActivityLog,
      saveState, updateGamificationUI, refreshBambooBeforeCriticalSpend_, renderAll, playSound/playTone; biến state / supabaseClient. -->
@@ -18615,24 +18631,24 @@ window.addEventListener("DOMContentLoaded", () => {
     primeval_titan_lizard:"regen",shadow_panther_king:"swift",mystic_owl_sovereign:"hard"};
   /* 18 tuyệt chiêu Truyền Thuyết: tên, mô tả, hạt hiệu ứng riêng */
   var SK={
-    rev:{n:"Niết Bàn Trùng Sinh",d:"Lần đầu hết tim trong lượt: hồi sinh với 1 tim.",p:["🔥","🪶","✨"]},
-    roar:{n:"Bạo Long Nộ Hống",d:"Tuyệt chiêu mạnh gấp đôi nhưng cần 6 combo mới ra.",p:["💥","🔥","🦖"]},
-    prism:{n:"Ngũ Sắc Thần Quang",d:"Tuyệt chiêu mạnh thêm 50%, ánh sáng ngũ sắc.",p:["🌈","✨","💎"]},
-    poison:{n:"Vạn Độc Xuyên Tâm",d:"Tẩm độc: 5 câu đúng tiếp theo gây thêm sát thương độc.",p:["☠️","🟢","💚"]},
-    time:{n:"Côn Bằng Hóa Vũ",d:"Mỗi tuyệt chiêu +5 giây, mọi đòn mạnh thêm 10%.",p:["🌊","🪽","⏳"]},
-    heal:{n:"Thủy Long Hồi Lưu",d:"Mỗi tuyệt chiêu hồi 1 tim, mọi đòn mạnh thêm 8%.",p:["💧","💙","🌊"]},
-    rage:{n:"Huyết Xỉ Cuồng Phệ",d:"Mỗi tim đã mất: +20% sát thương.",p:["🦈","🩸","💥"]},
-    octo:{n:"Bát Trảo Liên Hoàn",d:"Tuyệt chiêu quật 8 xúc tu liên tiếp.",p:["🐙","🌊","💥"]},
-    eye:{n:"Toàn Tri Nhãn",d:"Sau tuyệt chiêu, 5 câu kế tiếp tự loại 1 đáp án sai.",p:["👁️","✨","📜"]},
-    team_heart:{n:"Hạc Vũ Cổ Lực",d:"Giúp lớp: cả lớp +1 tim trong 1 giờ. Đòn mạnh thêm 10%.",p:["🕊️","🤍","✨"]},
-    team_break:{n:"Thiết Giác Phá Giáp",d:"Giúp lớp: phá giáp boss cho cả lớp 1 giờ. Đòn mạnh thêm 10%.",p:["🦏","💥","🛡️"]},
-    crit:{n:"Bạch Xà Triền Thân",d:"Chí mạng ×2 thay vì ×1,5.",p:["🐍","⚡","✨"]},
-    team_dmg:{n:"Đế Vương Uy Áp",d:"Giúp lớp: cả lớp +10% sát thương 30 phút. Đòn mạnh thêm 10%.",p:["👑","🐲","✨"]},
-    quake:{n:"Địa Chấn Thái Cổ",d:"Tuyệt chiêu cộng thêm 10% tổng sát thương của lượt.",p:["🪨","💥","🦣"]},
-    guard:{n:"Kim Cang Bất Hoại",d:"Đỡ 1 câu sai mỗi lượt: không mất tim.",p:["🛡️","✨","🐘"]},
-    regen:{n:"Vạn Mộc Hồi Xuân",d:"Trả lời sai chỉ mất một nửa combo.",p:["🌿","🍃","🦕"]},
-    swift:{n:"Dạ Ảnh Tốc Kích",d:"Trả lời nhanh liên tiếp: mỗi câu +10% (tối đa +50%).",p:["💨","🐆","⚡"]},
-    hard:{n:"Dạ Nhãn Truy Hồn",d:"Câu khó (pinyin → chữ Hán) gây ×1,8.",p:["🦉","🌙","✨"]}};
+    rev:{n:"Niết Bàn Trùng Sinh",d:"Lần đầu hết tim trong lượt: hồi sinh với 1 tim (combo bắt đầu lại từ 0).",p:["🔥","🪶","✨"]},
+    roar:{n:"Bạo Long Nộ Hống",d:"Tuyệt chiêu ra ở mỗi 6 combo (thay vì 5) nhưng mạnh gấp đôi.",p:["💥","🔥","🦖"]},
+    prism:{n:"Ngũ Sắc Thần Quang",d:"Tuyệt chiêu luôn mạnh thêm 50%, tuần nào cũng vậy.",p:["🌈","✨","💎"]},
+    poison:{n:"Vạn Độc Xuyên Tâm",d:"Sau mỗi tuyệt chiêu, 5 câu đúng tiếp theo mỗi câu gây thêm sát thương độc.",p:["☠️","🟢","💚"]},
+    time:{n:"Côn Bằng Hóa Vũ",d:"Mỗi tuyệt chiêu cộng thêm 5 giây; mọi đòn mạnh thêm 10%.",p:["🌊","🪽","⏳"]},
+    heal:{n:"Thủy Long Hồi Lưu",d:"Mỗi tuyệt chiêu hồi 1 tim (không vượt số tim đầu lượt); mọi đòn mạnh thêm 8%.",p:["💧","💙","🌊"]},
+    rage:{n:"Huyết Xỉ Cuồng Phệ",d:"Càng ít tim càng hăng: mỗi tim đã mất +20% sát thương.",p:["🦈","🩸","💥"]},
+    octo:{n:"Bát Trảo Liên Hoàn",d:"Tuyệt chiêu quật 8 xúc tu liên tiếp: tổng ×6,8 thay vì ×5.",p:["🐙","🌊","💥"]},
+    eye:{n:"Toàn Tri Nhãn",d:"Sau mỗi tuyệt chiêu, 5 câu kế tiếp tự loại bớt 1 đáp án sai.",p:["👁️","✨","📜"]},
+    team_heart:{n:"Hạc Vũ Cổ Lực",d:"Giúp lớp: lượt có tuyệt chiêu ⇒ cả lớp +1 tim ở các lượt bắt đầu trong 1 giờ tới. Mọi đòn của bạn +10%.",p:["🕊️","🤍","✨"]},
+    team_break:{n:"Thiết Giác Phá Giáp",d:"Giúp lớp: lượt có tuyệt chiêu ⇒ trong 1 giờ, khi boss dựng giáp, sát thương cả lớp chỉ bị giảm 25% thay vì 50%. Mọi đòn của bạn +10%.",p:["🦏","💥","🛡️"]},
+    crit:{n:"Bạch Xà Triền Thân",d:"Chí mạng (trả lời trong 3 giây) ×2 thay vì ×1,5.",p:["🐍","⚡","✨"]},
+    team_dmg:{n:"Đế Vương Uy Áp",d:"Giúp lớp: lượt có tuyệt chiêu ⇒ boss choáng, cả lớp +10% sát thương trong 30 phút (tối đa 3 tầng). Mọi đòn của bạn +10%.",p:["👑","🐲","✨"]},
+    quake:{n:"Địa Chấn Thái Cổ",d:"Mỗi tuyệt chiêu cộng thêm 10% tổng sát thương đã gây trong lượt; mọi đòn mạnh thêm 5%.",p:["🪨","💥","🦣"]},
+    guard:{n:"Kim Cang Bất Hoại",d:"Đỡ 1 câu sai mỗi lượt: không mất tim (combo vẫn về 0).",p:["🛡️","✨","🐘"]},
+    regen:{n:"Vạn Mộc Hồi Xuân",d:"Trả lời sai chỉ mất một nửa combo, không về 0.",p:["🌿","🍃","🦕"]},
+    swift:{n:"Dạ Ảnh Tốc Kích",d:"Trả lời nhanh liên tiếp: mỗi câu +10%, tối đa +50%.",p:["💨","🐆","⚡"]},
+    hard:{n:"Dạ Nhãn Truy Hồn",d:"Câu khó (pinyin → chữ Hán) gây ×1,8; bạn cũng gặp câu khó nhiều hơn.",p:["🦉","🌙","✨"]}};
   /* ⭐ 12 Sao Bản Mệnh: tên, ký hiệu, màu, hệ (GIỐNG "star_el" trong boss_cfg SQL) */
   var STAR=[null,{n:"Bạch Dương",g:"♈",c:"#FF5252",e:3},{n:"Kim Ngưu",g:"♉",c:"#43A047",e:0},{n:"Song Tử",g:"♊",c:"#C0CA33",e:1},{n:"Cự Giải",g:"♋",c:"#4DB6AC",e:2},
     {n:"Sư Tử",g:"♌",c:"#FFB300",e:3},{n:"Xử Nữ",g:"♍",c:"#F48FB1",e:4},{n:"Thiên Bình",g:"♎",c:"#4FC3F7",e:0},{n:"Bọ Cạp",g:"♏",c:"#AB47BC",e:2},
@@ -18763,7 +18779,25 @@ window.addEventListener("DOMContentLoaded", () => {
       +'<li><b>⭐ Sao Bản Mệnh:</b> mọi đòn +2% mỗi cấp; mỗi lần combo chạm 10 gọi <b>Tinh Tú Giáng Thế</b> (×5, +10% mỗi cấp; sao khắc boss ×1,3).</li>'
       +'<li><b>⛎ Xà Phu:</b> +1 tim mỗi lượt; combo chạm 13 tung <b>Thập Tam Tinh Phán Quyết</b> (khắc mọi hệ) và cả lớp +5% sát thương 30 phút.</li>'
       +'<li><b>Hiến tế:</b> Chủ Nhật 15:00–21:00 nếu boss còn sống, 1 bạn có Linh Thú Truyền Thuyết hiến tế => cả lớp nhận đủ thưởng, người hiến tế +600 Trúc nhưng trở lại Gấu Trúc. Không ai hiến tế => boss trốn, không ai nhận gì.</li>'
-      +'</ul></details>';}
+      +'</ul>'+rulesTables()+'</details>';}
+  /* Bảng tra cứu trong Luật chơi: dựng thẳng từ dữ liệu thật của game (AMAP / SK / BOSSN / STAR) nên luôn khớp với cách server tính */
+  function aName(id){try{var a=getSpiritAnimalById(id);return a?a.icon+" "+a.name:id;}catch(e){return id;}}
+  function rulesTables(){var h='',i,t;
+    h+='<h5 class="bz-h5">🐉 5 Boss xoay vòng theo tuần</h5><table class="bz-tbl"><tr><th>Boss</th><th>Hệ boss</th><th>Sợ hệ</th><th>Trợ lực</th></tr>';
+    var W=[3,0,4,2,1],SP=[4,2,0,1,3];
+    BOSSN.forEach(function(b){var w=W[b.e];h+='<tr><td>'+esc(b.n)+'</td><td>'+EL[b.e].i+' '+EL[b.e].n+'</td><td>'+EL[w].i+' '+EL[w].n+'</td><td>'+EL[SP[w]].i+' '+EL[SP[w]].n+'</td></tr>';});
+    h+='</table><p class="bz-tn">Thú thuộc hệ <b>Sợ</b> được cộng: Gấu Trúc +10% · Tiên Thú +15% · Thần Thú +25% · Truyền Thuyết +40%. Thú hệ <b>Trợ lực</b> có tuyệt chiêu ⇒ cả lớp +5% trong 30 phút. Chưa có Linh Thú (dưới Level 30) = 🐼 Gấu Trúc hệ Mộc.</p>';
+    h+='<h5 class="bz-h5">🐾 Ngũ Hành của Linh Thú</h5>';
+    for(i=0;i<5;i++){var g={l:[],m:[],c:[]};Object.keys(AMAP).forEach(function(id){if(+AMAP[id].charAt(0)===i)g[AMAP[id].charAt(1)].push(aName(id));});
+      h+='<div class="bz-eb" style="--ecc:'+EL[i].c+'"><b>'+EL[i].i+' Hệ '+EL[i].n+'</b><p><u>✨ Truyền Thuyết:</u> '+g.l.map(esc).join(", ")+'</p><p><u>Thần Thú:</u> '+g.m.map(esc).join(", ")+'</p><p><u>Tiên Thú:</u> '+g.c.map(esc).join(", ")+'</p></div>';}
+    h+='<h5 class="bz-h5">✨ Tuyệt chiêu riêng của 18 Truyền Thuyết</h5>';
+    Object.keys(SKA).forEach(function(id){t=SK[SKA[id]];var ei=+AMAP[id].charAt(0);h+='<div class="bz-sk" style="--ecc:'+EL[ei].c+'"><b>'+EL[ei].i+' '+esc(aName(id))+'</b><i>'+esc(t.n)+'</i><span>'+esc(t.d)+'</span></div>';});
+    h+='<p class="bz-tn">Thần Thú, Tiên Thú và Gấu Trúc dùng tuyệt chiêu thường (×5 mỗi 5 combo), không có hiệu ứng riêng.</p>';
+    h+='<h5 class="bz-h5">⭐ 12 Sao Bản Mệnh theo Ngũ Hành</h5><table class="bz-tbl"><tr><th>Hệ</th><th>Sao</th></tr>';
+    for(i=0;i<5;i++){var ss=[];for(var k=1;k<=12;k++)if(STAR[k].e===i)ss.push(STAR[k].g+'\uFE0E '+STAR[k].n);h+='<tr><td><b>'+EL[i].i+' '+EL[i].n+'</b></td><td>'+esc(ss.join(" · "))+'</td></tr>';}
+    h+='</table><p class="bz-tn">Sao khắc boss tuần đó ⇒ Tinh Tú Giáng Thế ×1,3. ⛎ Xà Phu không thuộc hệ nào: đòn Thập Tam Tinh Phán Quyết luôn tính là khắc.</p>';
+    return h;}
+
   function draw(){var root=$("boss-root");if(!root||!st.d)return;var d=st.d,h="",t=nowS();
     if(d.none){root.innerHTML='<div class="bz-card"><div class="bz-arena"><div class="bz-empty" style="color:#fff"><div style="font-size:54px">🌙</div><b style="font:800 20px Baloo 2">Boss đang ngủ</b><br>Boss mới xuất hiện sau <b>'+fmtT(d.open-t)+'</b> (thứ Hai 06:00).</div></div></div>'+rulesHtml();return;}
     var b=BOSSN[d.boss]||BOSSN[0],e=EL[d.e],wk=EL[d.weak],sp=EL[d.sup],me=myAnimal(),pct=d.hpMax?Math.max(0,d.hp)/d.hpMax*100:0;
