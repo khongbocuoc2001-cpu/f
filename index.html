@@ -5050,7 +5050,7 @@ async function pushSharedConfigNow() {
   console.error("save_shared_config (Now) thất bại:", res);
   _showSharedConfigSyncWarn_(true);
   _scheduleSharedConfigRetry_(); // giữ pending, tự thử lại; caller vẫn nhận lỗi qua .catch
-  throw new Error("save_shared_config_failed");
+  throw new Error("save_shared_config_failed: " + ((res && (res.error || res.message)) || "không rõ lý do"));
 }
 
 /* Gọi 1 lần khi app khởi động: nếu server đã có cấu hình chung (do
@@ -13087,7 +13087,17 @@ function isTeacherUnlockedNow() {
 
 function persistTopicChange() {
   saveState();
-  try { pushSharedConfigNow().catch(() => {}); } catch (e) {}
+}
+
+/* Đẩy thay đổi lên máy chủ NGAY và CHỜ xác nhận, rồi mới báo thành công — tránh trường hợp
+   bấm F5 khi request chưa xong khiến thay đổi bị hoàn tác. Nếu máy chủ không lưu được thì báo rõ. */
+async function finishTopicChange(okMsg) {
+  try {
+    await pushSharedConfigNow();
+    alert(okMsg + "\n✅ Đã lưu lên máy chủ.");
+  } catch (e) {
+    alert("⚠️ Đã thay đổi trên máy này nhưng CHƯA lưu được lên máy chủ (" + ((e && e.message) || e) + ").\nNếu bấm F5 lúc này thay đổi sẽ bị hoàn tác. Hãy kiểm tra mạng rồi thử lại, đừng tải lại trang!");
+  }
 }
 
 function renameTopicInCurrentClass(oldT, newT) {
@@ -13205,12 +13215,12 @@ function initManageHandlers() {
       const sel = document.getElementById("mg-topic");
       refreshAfterTopicChange();
       if (sel && Array.from(sel.options).some(o => o.value === nn.trim())) { sel.value = nn.trim(); renderManage(); }
-      alert("Đổi tên List thành công!");
+      finishTopicChange("Đổi tên List thành công!");
     }
   });
   document.getElementById("mg-delete-topic-btn")?.addEventListener("click", () => {
     const t = document.getElementById("mg-topic").value;
-    if (deleteTopicInCurrentClass(t)) { refreshAfterTopicChange(); alert(`Đã xóa List "${t}" thành công!`); }
+    if (deleteTopicInCurrentClass(t)) { refreshAfterTopicChange(); finishTopicChange(`Đã xóa List "${t}" thành công!`); }
   });
   document.getElementById("pg-reset")?.addEventListener("click", () => {
     if (confirm("Xóa toàn bộ tiến độ học từ vựng?")) {
@@ -13337,7 +13347,7 @@ function initTeacherCMSHandlers() {
     if (renameTopicInCurrentClass(oldT, newT)) {
       document.getElementById("rename-topic-new").value = "";
       refreshAfterTopicChange();
-      alert("Đổi tên List thành công!");
+      finishTopicChange("Đổi tên List thành công!");
     }
   });
 
@@ -13345,7 +13355,7 @@ function initTeacherCMSHandlers() {
   document.getElementById("delete-topic-select")?.addEventListener("change", updateDeleteTopicInfo);
   document.getElementById("delete-topic-btn")?.addEventListener("click", () => {
     const topic = document.getElementById("delete-topic-select").value;
-    if (deleteTopicInCurrentClass(topic)) { refreshAfterTopicChange(); alert(`Đã xóa List "${topic}" thành công!`); }
+    if (deleteTopicInCurrentClass(topic)) { refreshAfterTopicChange(); finishTopicChange(`Đã xóa List "${topic}" thành công!`); }
   });
 
   /* Customize Theme */
@@ -14041,13 +14051,13 @@ function renderUnifiedListRows() {
       const topic = btn.dataset.topic;
       const nn = prompt(`Đổi tên List "${topic}" thành:`, topic);
       if (nn === null) return;
-      if (renameTopicInCurrentClass(topic, nn)) { refreshAfterTopicChange(); renderUnifiedListRows(); alert("Đổi tên List thành công!"); }
+      if (renameTopicInCurrentClass(topic, nn)) { refreshAfterTopicChange(); renderUnifiedListRows(); finishTopicChange("Đổi tên List thành công!"); }
     };
   });
   wrap.querySelectorAll(".tl-unified-delete-btn").forEach(btn => {
     btn.onclick = () => {
       const topic = btn.dataset.topic;
-      if (deleteTopicInCurrentClass(topic)) { refreshAfterTopicChange(); renderUnifiedListRows(); alert(`Đã xóa List "${topic}" thành công!`); }
+      if (deleteTopicInCurrentClass(topic)) { refreshAfterTopicChange(); renderUnifiedListRows(); finishTopicChange(`Đã xóa List "${topic}" thành công!`); }
     };
   });
 
