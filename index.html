@@ -2771,7 +2771,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261210h"; /* + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261210i"; /* + ⚡ mượt điện thoại + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -20470,6 +20470,95 @@ html body #view-feed .feed-stream-list>div:not(.feed-item){color:#cfc4f5!importa
     var lists=v.querySelectorAll('.feed-stream-list');for(var i=0;i<lists.length;i++){(function(l){deco(l);new MutationObserver(function(){deco(l)}).observe(l,{childList:true});})(lists[i]);}}
   function go(){try{home()}catch(e){}try{feed()}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<!-- PERF:MƯỢT (v1 · 10/12/2026) — Tăng độ mượt toàn web, nhất là trên điện thoại, GIỮ hiệu ứng.
+     1) Hiệu ứng trang trí nằm NGOÀI màn hình -> tạm dừng (vào màn hình lại chạy tiếp, nhìn không khác).
+     2) Điện thoại: trong lúc ngón tay đang cuộn -> tạm dừng hiệu ứng trang trí, buông tay 0.2s là chạy lại -> cuộn không giật.
+     3) Bỏ kính mờ (backdrop-filter) trên điện thoại: thanh dock + 19 nút tab + khung thẻ bài (mỗi khung mờ = tính lại mỗi khung hình khi cuộn).
+     4) Vệt sáng lướt (nút, huy hiệu Cấp 3, BXH) chuyển từ "left" sang "transform" -> chạy bằng GPU, nhìn y hệt.
+     5) Điện thoại: bớt bớt hạt trang trí (đèn lồng, đom đóm, thân trúc) + viền cầu vồng đứng yên thay vì vẽ lại liên tục.
+     KHÔNG đổi logic, KHÔNG đụng hiệu ứng trong lúc chơi game (vòng quay, đập niêu, bốc thẻ...). Xoá khối này là về như cũ. -->
+<style id="perf-smooth">
+/* (4) vệt sáng lướt: left -> transform (cùng quỹ đạo, cùng tốc độ) */
+html body .badge-item.tier-3.unlocked::after{left:0;animation-name:pfSweep}
+@keyframes pfSweep{0%{transform:translateX(-171.4%)}100%{transform:translateX(342.9%)}}
+html body .teacher-announcement-banner::before{left:0;animation-name:pfTaShine}
+@keyframes pfTaShine{0%{transform:translateX(-171.4%) skewX(-20deg)}30%,100%{transform:translateX(371.4%) skewX(-20deg)}}
+.lbx-blk::after{left:0!important}
+@keyframes lbxSweep{0%,60%{transform:translateX(-150%)}100%{transform:translateX(325%)}}
+html body #view-pandahome #ph-garden-landscape .btn::after{left:0!important;transform:translateX(-150%)}
+@keyframes vtShine{0%{transform:translateX(-150%)}60%,100%{transform:translateX(325%)}}
+html body #view-pandahome #ph-xp-bar-inner::after{background-size:100% 100%!important;transform:translateX(-100%)}
+@keyframes vtBar{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+/* chuyển động không dùng biến CSS trong keyframes -> trình duyệt (nhất là Safari iPhone) chạy được bằng GPU */
+.vt-grove>div:nth-child(3n+1) svg{animation-name:vtSwayA!important}.vt-grove>div:nth-child(3n+2) svg{animation-name:vtSwayB!important}.vt-grove>div:nth-child(3n) svg{animation-name:vtSwayC!important}
+@keyframes vtSwayA{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@keyframes vtSwayB{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@keyframes vtSwayC{from{transform:rotate(-2.8deg)}to{transform:rotate(2.8deg)}}
+.vt-fly:nth-of-type(3n+1){animation-name:vtFlyA!important}.vt-fly:nth-of-type(3n+2){animation-name:vtFlyB!important}.vt-fly:nth-of-type(3n){animation-name:vtFlyC!important}
+@keyframes vtFlyA{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}50%{opacity:.4;transform:translate(16px,-22px)}80%{opacity:1}100%{opacity:0;transform:translate(-8px,-35px)}}
+@keyframes vtFlyB{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}50%{opacity:.4;transform:translate(-24px,-30px)}80%{opacity:1}100%{opacity:0;transform:translate(12px,-48px)}}
+@keyframes vtFlyC{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}50%{opacity:.4;transform:translate(22px,-40px)}80%{opacity:1}100%{opacity:0;transform:translate(-11px,-64px)}}
+.gm-sky i:nth-child(odd){animation-name:gmFlyL!important}.gm-sky i:nth-child(even){animation-name:gmFlyR!important}
+@keyframes gmFlyL{0%{transform:translate(0,0) rotate(-4deg);opacity:0}8%{opacity:.9}50%{transform:translate(-30px,-55vh) rotate(4deg)}92%{opacity:.8}100%{transform:translate(30px,-115vh) rotate(-4deg);opacity:0}}
+@keyframes gmFlyR{0%{transform:translate(0,0) rotate(-4deg);opacity:0}8%{opacity:.9}50%{transform:translate(34px,-55vh) rotate(4deg)}92%{opacity:.8}100%{transform:translate(-34px,-115vh) rotate(-4deg);opacity:0}}
+/* logo 🐼: nhịp phát sáng chuyển sang lớp phủ đổi độ mờ (GPU), nhìn y như cũ */
+html body .brand-seal{position:relative;animation:none!important;box-shadow:var(--shadow-md),0 0 0 3px rgba(212,175,55,.3),0 0 16px rgba(111,207,135,.45)!important}
+html body .brand-seal::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 6px rgba(212,175,55,.18),0 0 30px rgba(111,207,135,.8);opacity:0;animation:pfSeal 3.4s ease-in-out infinite}
+@keyframes pfSeal{50%{opacity:1}}
+/* tạm dừng khi ngoài màn hình */
+.fx-off,.fx-off *,.fx-off::before,.fx-off::after,.fx-off *::before,.fx-off *::after{animation-play-state:paused!important}
+@media (max-width:767px),(pointer:coarse){
+  /* tiêu đề: vệt sáng chạy 15 hình/giây thay vì 60 (nhẹ hơn 4 lần, mắt gần như không thấy khác) */
+  html body h1{animation-timing-function:steps(90)!important}
+  html body #view-pandahome .panda-avatar-wrapper{animation:none!important}
+  /* nhịp phát sáng chậm (box-shadow) chạy 15 hình/giây: nhìn vẫn mượt, nhẹ hơn ~4 lần */
+  html body .teacher-announcement-banner{animation-timing-function:steps(45)!important}
+  html body .badge-item.tier-2.unlocked,html body .badge-item.tier-5.unlocked,html body .badge-item.tier-7.unlocked,html body .badge-item.tier-3.unlocked,
+  html body .lb-badge-chip.tier-2,html body .lb-badge-chip.tier-3,html body .lb-badge-chip.tier-5,html body .lb-badge-chip.tier-7,
+  html body .lb-lvl-aura-2,html body .lb-lvl-aura-3,html body .lb-lvl-aura-5,html body .lb-lvl-aura-7,html body .lb-lightspeed-chip{animation-timing-function:steps(26)!important}
+  html body #minigames-grid .minigame-play-btn,html body #view-thebai [data-tb="draw"],html body #view-thebai [data-tb="vcdraw"],html body #view-thebai .tb-c.sel,html body #view-thebai .tb-c.sel .tb-ico{animation-timing-function:steps(32)!important}
+  /* (3) bỏ kính mờ, thay bằng nền gần đặc (nhìn gần như cũ) */
+  html body nav.tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--card-bg) 97%,transparent)!important}
+  html body nav.tabs button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html body #view-thebai .tb-wrap,html body #cs-root .cs-wrap{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  /* (5) viền cầu vồng: đứng yên (vẫn đủ màu), nền sao: không trôi (vẫn lấp lánh) */
+  html body #lb-card::after,html body #view-thebai .tb-wrap::before,html body #cs-root .cs-wrap::before{animation:none!important}
+  html body #view-minigames::before,html body #view-thebai::before,html body #lb-card::before{animation:none!important}
+  .gm-sky i:nth-child(4n),.gm-sky i:nth-child(4n+3){display:none}
+  .gm-sky i{filter:none!important;text-shadow:0 0 10px rgba(255,150,60,.95)}
+  .vt-scene .vt-fly:nth-of-type(3n){display:none}
+  .vt-grove>div:nth-child(n+4){display:none!important}
+  html body #minigames-grid .minigame-card::after{filter:none!important}
+  /* thẻ trò chơi: tách lớp vẽ riêng để cuộn không phải vẽ lại */
+  html body #minigames-grid .minigame-card,html body #view-feed .feed-item{contain:layout paint style}
+  html body #view-feed .feed-item.fx-new{contain:none}
+  /* (2) đang cuộn -> dừng trang trí */
+  html.fx-scroll body h1,html.fx-scroll .brand-seal,
+  html.fx-scroll #view-pandahome *,html.fx-scroll #view-pandahome *::before,html.fx-scroll #view-pandahome *::after,
+  html.fx-scroll #view-minigames *,html.fx-scroll #view-minigames *::before,html.fx-scroll #view-minigames *::after,
+  html.fx-scroll #view-feed *,html.fx-scroll #view-feed *::before,html.fx-scroll #view-feed *::after,
+  html.fx-scroll #view-leaderboard *,html.fx-scroll #view-leaderboard *::before,html.fx-scroll #view-leaderboard *::after,
+  html.fx-scroll #view-thebai *,html.fx-scroll #view-thebai *::before,html.fx-scroll #view-thebai *::after,
+  html.fx-scroll nav.tabs *{animation-play-state:paused!important}
+}
+</style>
+<script>
+(function(){
+  /* (1) tạm dừng hiệu ứng ngoài màn hình */
+  if('IntersectionObserver' in window){
+    var SEL='#main-header-title,.brand-seal,#teacher-announcement-banner,.badge-item.unlocked,#minigames-grid .minigame-card,.gm-sky,.vt-scene,#view-pandahome .panda-avatar-wrapper,.lbx-item,.lbx-podium,#lb-card,#view-thebai .tb-c,#view-thebai .tb-wrap,#cs-root .cs-star,#cs-root .cs-wrap,#view-feed .feed-item';
+    var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){es[i].target.classList.toggle('fx-off',!es[i].isIntersecting);}},{rootMargin:'120px 0px'});
+    var scan=function(){var n=document.querySelectorAll(SEL);for(var i=0;i<n.length;i++){if(!n[i].__fxo){n[i].__fxo=1;io.observe(n[i]);}}};
+    scan();setInterval(function(){if(!document.hidden)scan();},1500);
+    document.addEventListener('click',function(){setTimeout(scan,60);setTimeout(scan,600);},true);
+  }
+  /* (2) điện thoại: đang cuộn -> dừng trang trí */
+  if(window.matchMedia&&matchMedia('(max-width:767px),(pointer:coarse)').matches){
+    var root=document.documentElement,t=0,on=false;
+    window.addEventListener('scroll',function(){if(!on){on=true;root.classList.add('fx-scroll');}clearTimeout(t);t=setTimeout(function(){on=false;root.classList.remove('fx-scroll');},200);},{passive:true});
+  }
 })();
 </script>
 </body>
