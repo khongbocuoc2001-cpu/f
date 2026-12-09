@@ -2761,7 +2761,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261209e"; /* [09/12] Boss Lớp v2 (Sao Bản Mệnh + Xà Phu, luật chơi có bảng tra cứu) + Bảng Tin tách riêng */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261209f"; /* [09/12] Boss Lớp v2.2 (sửa lỗi tự cuộn trang khi đọc luật) + Bảng Tin tách riêng */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -18607,7 +18607,7 @@ window.addEventListener("DOMContentLoaded", () => {
 @media (max-height:640px){.bt-qp{min-height:48px;margin:2px 0 6px}.bt-qp .hz{font-size:36px}.bt-op button{min-height:48px}.bt-me{width:58px;height:58px;font-size:34px}}
 @media (prefers-reduced-motion:reduce){#boss-root *,#bs-bt *{animation:none!important;transition:none!important}}
 </style>
-<!-- BOSS:SCRIPT (v2.1 · 09/12/2026: + ⭐ Sao Bản Mệnh & ⛎ Xà Phu, bảng tra cứu trong Luật chơi) — 🐉 Boss Lớp Hằng Tuần. RPC: boss_get_p / boss_start_p / boss_end_p / boss_sacrifice_p (file sql_BOSS_LOP_v1.sql).
+<!-- BOSS:SCRIPT (v2.2 · 09/12/2026: + ⭐ Sao Bản Mệnh & ⛎ Xà Phu, bảng tra cứu Luật chơi, không còn tự cuộn trang) — 🐉 Boss Lớp Hằng Tuần. RPC: boss_get_p / boss_start_p / boss_end_p / boss_sacrifice_p (file sql_BOSS_LOP_v1.sql).
      Mỗi lượt chỉ 2 lệnh gọi nhỏ; câu hỏi + hiệu ứng chạy hoàn toàn trên máy. Hàm bossSim() PHẢI giống hệt boss_sim() trong SQL.
      Phụ thuộc hàm gốc: getLocalAccounts, showToast, allWords, getSpiritAnimalById, calcLevelDetails, getTotalCharm, addActivityLog,
      saveState, updateGamificationUI, refreshBambooBeforeCriticalSpend_, renderAll, playSound/playTone; biến state / supabaseClient. -->
@@ -18768,7 +18768,7 @@ window.addEventListener("DOMContentLoaded", () => {
     return call("boss_get_p",{}).then(function(d){if(d&&d.ok){st.d=d;st.t0=Date.now();draw();announce();}else{var r=$("boss-root");if(r)r.innerHTML='<div class="bz-empty">'+(d&&d.error==="bad_auth"?"Boss Lớp dành cho học sinh trong lớp 🐼":"Không mở được Boss Lớp")+'</div>';}})
       .catch(function(){if(!quiet)toast("Lỗi mạng, thử lại nhé");});}
   function rulesHtml(){var d=st.d,c=(d&&d.cfg)||{};
-    return'<details class="bz-sec bz-rules"><summary>📜 Luật chơi Boss Lớp</summary><ul>'
+    return'<details class="bz-sec bz-rules"'+(st.rulesOpen?' open':'')+'><summary>📜 Luật chơi Boss Lớp</summary><ul>'
       +'<li>Mỗi tuần 1 boss: xuất hiện <b>thứ Hai 06:00</b>, bỏ trốn <b>Chủ Nhật 21:00</b>. Mỗi bạn <b>'+(c.runs_day||5)+' lượt/ngày</b>.</li>'
       +'<li>Một lượt: <b>90 giây, 3 tim</b>. Đúng thì combo tăng, sai mất 1 tim và combo về 0. Trả lời trong 3 giây = <b>chí mạng ×1,5</b>.</li>'
       +'<li>Cứ đủ <b>5 combo</b> Linh Thú tung <b>tuyệt chiêu</b> (×5). Combo càng dài đánh càng mạnh (tối đa ×3).</li>'
@@ -18806,7 +18806,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var live=d.st==="alive"&&t<d.close,sacWin=live&&t>=d.sacFrom;
     h+='<div class="bz-card"><div class="bz-arena"><div class="bz-stars">'+stars+'</div>';
     h+='<div class="bz-top"><span class="bz-chip g">🐉 Boss Lớp · tuần '+esc(String(d.wk).slice(8,10)+"/"+String(d.wk).slice(5,7))+'</span>'
-      +(live?'<span class="bz-chip'+(sacWin?' r':'')+'">⏳ '+(sacWin?'Trốn sau ':'Còn ')+fmtT(d.close-t)+'</span>':'<span class="bz-chip">'+(d.st==="dead"?"✅ Đã hạ":d.st==="sealed"?"🕯️ Đã phong ấn":"💨 Đã trốn")+'</span>')+'</div>';
+      +(live?'<span class="bz-chip'+(sacWin?' r':'')+'" id="bz-cd">⏳ '+(sacWin?'Trốn sau ':'Còn ')+fmtT(d.close-t)+'</span>':'<span class="bz-chip">'+(d.st==="dead"?"✅ Đã hạ":d.st==="sealed"?"🕯️ Đã phong ấn":"💨 Đã trốn")+'</span>')+'</div>';
     h+='<div class="bz-bossbox '+(d.st==="dead"?"dead":d.st==="sealed"?"sealed":"")+'"><i class="bz-aura"></i>'+bossSvg(d.boss)+(d.st==="sealed"?'<i class="bz-seal"></i>':'')+'</div>';
     h+='<div class="bz-name">'+esc(b.n)+'</div><span class="bz-el">'+e.i+' Hệ '+e.n+'</span>';
     h+='<div class="bz-hp"><div class="bz-hpbar'+(d.shield?" sh":"")+'"><b style="width:'+pct.toFixed(2)+'%"></b><i style="width:'+pct.toFixed(2)+'%"></i><u style="left:25%"></u><u style="left:50%"></u><u style="left:75%"></u></div>'
@@ -18854,7 +18854,13 @@ window.addEventListener("DOMContentLoaded", () => {
       +'<span class="dm">'+fmtN(r.d)+'<small>'+r.r+' lượt'+(r.w!=null?' · <em>+'+fmtN(r.w)+'🎋</em>':'')+'</small></span></div>';});
     h+='</div>'+rulesHtml();
     root.innerHTML=h;
-    var x;if(x=$("bz-go"))x.onclick=startRun;if(x=$("bz-sac"))x.onclick=sacrifice;}
+    var x;if(x=$("bz-go"))x.onclick=startRun;if(x=$("bz-sac"))x.onclick=sacrifice;
+    var rl=root.querySelector(".bz-rules");if(rl)rl.addEventListener("toggle",function(){st.rulesOpen=rl.open;});}
+  /* Mỗi 30 giây: chỉ cập nhật dòng đếm ngược, KHÔNG vẽ lại cả trang (tránh nhảy trang khi đang đọc luật chơi).
+     Chỉ vẽ lại toàn bộ khi bước sang giai đoạn mới (tới giờ hiến tế / boss bỏ trốn). */
+  function refreshClock(){var d=st.d;if(!d||d.none||d.st!=="alive")return;var t=nowS(),sac=t>=d.sacFrom,phase=t>=d.close?2:(sac?1:0);
+    if(st.phase!=null&&phase!==st.phase){st.phase=phase;var y=window.scrollY;draw();window.scrollTo(0,y);return;}st.phase=phase;
+    var cd=$("bz-cd");if(cd)cd.textContent="⏳ "+(sac?"Trốn sau ":"Còn ")+fmtT(d.close-t);}
   /* báo phần thưởng 1 lần khi mở tab sau khi boss bị hạ */
   function announce(){var d=st.d;if(!d||d.none)return;var k="bz_ack_"+String(state.username||"").toLowerCase()+"_"+d.wk;
     if((d.st==="dead"||d.st==="sealed")&&d.myReward!=null&&!lsGet(k)){lsSet(k,"1");refreshPouch();toast("🎉 Boss đã bị hạ! Bạn nhận +"+fmtN(d.myReward)+" Cành Trúc 🎋","success");}}
@@ -19035,12 +19041,12 @@ window.addEventListener("DOMContentLoaded", () => {
       +'<div class="bts"><button class="bz-btn gh" id="bt-x">Về sảnh</button>'+(ok&&!r.killed&&left>0&&d.st==="alive"?'<button class="bz-btn g" id="bt-again">⚔️ Đánh tiếp ('+left+')</button>':'')+'</div></div>';
     c.innerHTML=h;host.appendChild(c);if(ok&&r.killed){burst(["🎉","✨","🎋","⭐"],24,{x:host.clientWidth/2,y:host.clientHeight/3},220,1600,26);tone([523,659,784,1046],0.2,"sine",70);}
     $("bt-x").onclick=closeBattle;var ag=$("bt-again");if(ag)ag.onclick=function(){closeBattle();startRun();};}
-  function closeBattle(){var o=$("bs-bt");if(o)o.remove();R=null;draw();}
+  function closeBattle(){var o=$("bs-bt");if(o)o.remove();R=null;var y=window.scrollY;draw();window.scrollTo(0,y);}
 
   /* ===================== KHỞI ĐỘNG ===================== */
   var nb=$("boss-nav-btn");
   if(nb)nb.addEventListener("click",function(){var r=$("boss-root");if(r&&!st.d)r.innerHTML='<div class="bz-empty">Đang triệu hồi boss… 🐉</div>';load();clearInterval(st.iv);
-    st.iv=setInterval(function(){if(!active()){clearInterval(st.iv);return;}if(!document.hidden&&!R)draw();},30000);});
+    st.iv=setInterval(function(){if(!active()){clearInterval(st.iv);return;}if(!document.hidden&&!R)refreshClock();},30000);});
   /* Chủ Nhật 15:00–21:00: kiểm tra 1 lần/lượt mở web để hiện chấm đỏ "cần hiến tế" (1 lệnh gọi nhỏ, chỉ trong khung giờ này) */
   setTimeout(function(){try{var vn=new Date(Date.now()+7*3600000),dow=vn.getUTCDay(),hr=vn.getUTCHours();if(dow!==0||hr<15||hr>=21||!ctx()||!nb)return;
     call("boss_get_p",{}).then(function(d){if(d&&d.ok&&!d.none&&d.st==="alive"){st.d=d;st.t0=Date.now();if(!nb.querySelector(".bz-dot")){var s=document.createElement("span");s.className="bz-dot";s.textContent="!";s.style.cssText="position:absolute;top:2px;right:6px;min-width:16px;height:16px;border-radius:9px;background:#ff3b3b;color:#fff;font:800 11px/16px sans-serif;text-align:center";nb.style.position="relative";nb.appendChild(s);}}}).catch(function(){});}catch(e){}},9000);
