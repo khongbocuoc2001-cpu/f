@@ -13078,7 +13078,7 @@ function renderProgress() {
 /* =========================================================
    ĐỔI TÊN / XÓA LIST TỪ VỰNG (dùng chung cho CMS và mục Quản Lý từ vựng)
    ========================================================= */
-const TOPIC_KEYED_MAPS = ["timedListRewards","timedMinSplitCounts","timedSplitRewards","qzFullRewards","qzSplitRewards","qzMinCounts","qzThresholds","pyFullRewards","pySplitRewards","pyMinCounts","pyThresholds","pyRestartThresholds"];
+const TOPIC_KEYED_MAPS = ["timedListRewards","timedMinSplitCounts","timedSplitRewards","qzFullRewards","qzSplitRewards","qzMinCounts","qzThresholds","qzRestartThresholds","wcMinCounts","pyFullRewards","pySplitRewards","pyMinCounts","pyThresholds","pyRestartThresholds"];
 
 function isTeacherUnlockedNow() {
   const dash = document.getElementById("teacher-dashboard");
@@ -13882,7 +13882,8 @@ function renderUnifiedListRows() {
           ${headerHtml}
           ${isCustomized ? '<span class="tl-customized-badge">Đã tùy chỉnh</span>' : ""}
         </div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          ${t !== "all" ? `<button class="btn btn-outline tl-unified-rename-btn" data-topic="${t}" style="font-size:11px; padding:6px 10px;">✏️ Đổi tên</button><button class="btn btn-bad tl-unified-delete-btn" data-topic="${t}" style="font-size:11px; padding:6px 10px;">🗑️ Xóa list</button>` : ""}
           <button class="btn btn-outline tl-unified-reset-btn" data-topic="${t}" style="font-size:11px; padding:6px 10px;" ${isCustomized ? "" : "disabled"}>Đặt lại mặc định</button>
           <button class="btn btn-primary tl-unified-save-btn" data-topic="${t}" style="font-size:12px; padding:7px 14px;">Lưu 🎋</button>
         </div>
@@ -14032,6 +14033,21 @@ function renderUnifiedListRows() {
       });
       alert(`Đã lưu toàn bộ cấu hình cho bài "${topic}"!`);
       renderUnifiedListRows();
+    };
+  });
+
+  wrap.querySelectorAll(".tl-unified-rename-btn").forEach(btn => {
+    btn.onclick = () => {
+      const topic = btn.dataset.topic;
+      const nn = prompt(`Đổi tên List "${topic}" thành:`, topic);
+      if (nn === null) return;
+      if (renameTopicInCurrentClass(topic, nn)) { refreshAfterTopicChange(); renderUnifiedListRows(); alert("Đổi tên List thành công!"); }
+    };
+  });
+  wrap.querySelectorAll(".tl-unified-delete-btn").forEach(btn => {
+    btn.onclick = () => {
+      const topic = btn.dataset.topic;
+      if (deleteTopicInCurrentClass(topic)) { refreshAfterTopicChange(); renderUnifiedListRows(); alert(`Đã xóa List "${topic}" thành công!`); }
     };
   });
 
