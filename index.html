@@ -2771,7 +2771,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261210p"; /* + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261210t"; /* + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -19875,6 +19875,27 @@ window.addEventListener("DOMContentLoaded", () => {
 #vc-root .pm-frog .vc-pack::after{background:radial-gradient(ellipse 10px 4px at 10px 9px,transparent 6px,#fff 7px,transparent 8.5px) 0 0/20px 14px repeat-x,#3aa7d8;animation:vc-road 1.4s linear infinite}
 #vc-root .pm-memo .vc-pack::after{background:repeating-linear-gradient(90deg,#ff6b8a 0 10px,#4fb3ff 10px 20px,#ffb020 20px 30px,#a06bff 30px 40px);animation:none}
 #vc-root .pm-listen .vc-pack::after{background:repeating-linear-gradient(90deg,#fff 0 11px,#3a2a14 11px 13px,#fff 13px 16px,#3a2a14 16px 22px,#fff 22px 24px);animation:none}
+/* [v68] 🏅 mốc hằng ngày + 🎯 chọn thẻ */
+#vc-root .vc-daily{display:grid;gap:8px}
+#vc-root .vc-ml{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #3a2a14;border-radius:16px;padding:7px 10px;box-shadow:0 3px 0 #3a2a14}
+#vc-root .vc-ml .mi{font-size:30px;flex:none;animation:vc-wob 2.4s ease-in-out infinite}
+#vc-root .vc-ml .mb{flex:1;min-width:0}
+#vc-root .vc-ml .mt{display:flex;justify-content:space-between;gap:6px;font:800 13px "Baloo 2",system-ui}
+#vc-root .vc-ml .mt span{color:#c2410c;flex:none}
+#vc-root .vc-ml .bar{height:12px;border-radius:999px;background:#f1e4c3;border:2px solid #3a2a14;overflow:hidden;margin:3px 0}
+#vc-root .vc-ml .bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,#ffb020 0 8px,#ffd84d 8px 16px);transition:width .6s}
+#vc-root .vc-ml small{display:block;font-size:11.5px;color:#7a6440}
+#vc-root .vc-ml.done{background:linear-gradient(90deg,#e6ffe8,#fffbe6)}
+#vc-root .vc-ml.done .bar i{background:linear-gradient(90deg,#5fd06e,#a6f0ae)}
+#vc-root .vc-ml.done .mt span{color:#15803d}
+#vc-run .vc-mile{margin:10px auto 0;padding:8px 10px;border-radius:16px;border:3px solid #3a2a14;background:linear-gradient(135deg,#fff3b0,#ffd86b);box-shadow:0 4px 0 #3a2a14;display:grid;gap:4px;animation:vc-pulse 1.4s ease-in-out infinite}
+#vc-run .vc-mile b{font:800 15px "Baloo 2",system-ui;color:#7c2d12}#vc-run .vc-mile span{font-size:12.5px}
+#vc-pop .vc-pick{max-width:440px;max-height:88vh;overflow:auto}
+#vc-pop .pg{font:800 14px "Baloo 2";color:#7c2d12;margin:10px 2px 4px;text-align:left}
+#vc-pop .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+#vc-pop .pc{margin:0!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px!important;border-radius:14px!important;background:#fff!important;font:800 11.5px/1.15 "Baloo 2"!important}
+#vc-pop .pc span{font-size:26px}
+#vc-pop .pc:hover{transform:translateY(-3px);background:#fff6c2!important}
 @keyframes vc-title{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-1deg) scale(1.05)}}
 @keyframes vc-cloud{from{transform:translateX(-30px)}50%{transform:translateX(40px)}to{transform:translateX(-30px)}}
 @keyframes vc-birdfly{from{transform:translateX(0)}to{transform:translateX(480px)}}
@@ -19904,7 +19925,7 @@ window.addEventListener("DOMContentLoaded", () => {
     ch_t:{e:"⏳",n:"Phiếu Đồng Hồ Cát",d:"Tự dùng khi chọn bùa ở Boss / Tháp",t:"x"},ch_d:{e:"🔥",n:"Phiếu Linh Đan",d:"Tự dùng khi chọn bùa ở Boss / Tháp",t:"x"},
     bag50:{e:"💰",n:"Túi Trúc 50",d:"+50 Trúc",t:"t"},star:{e:"🌟",n:"Lá Chòm Sao",d:"Cộng thẳng vào bộ sao",t:"t"},card:{e:"🎴",n:"Lượt Bốc Thẻ",d:"Bốc thẻ không tính lượt hằng ngày",t:"t"},
     draw:{e:"🎴",n:"Lượt Bốc Thẻ",d:"Bốc 1 thẻ, không tính lượt hằng ngày",t:"t"},
-    sp:{e:"🌟",n:"Lượt Quay Chòm Sao",d:"Quay ngay 1 sao trong 12 cung",t:"t"},nh:{e:"🔮",n:"Lượt Quay Ngũ Hành",d:"Quay Vòng Ngũ Hành miễn phí",t:"t"},
+    sp:{e:"🌟",n:"Lượt Quay Chòm Sao",d:"Quay ngay 1 sao trong 12 cung",t:"t"},pick:{e:"🎯",n:"Phiếu Chọn Thẻ",d:"Chọn 1 thẻ bất kỳ bỏ vào túi thẻ",t:"v"},nh:{e:"🔮",n:"Lượt Quay Ngũ Hành",d:"Quay Vòng Ngũ Hành miễn phí",t:"t"},
     gold:{e:"💎",n:"Rương Vàng 500",d:"+500 Trúc",t:"v"},lenh:{e:"🎫",n:"Lệnh Bài Tái Chiến",d:"+1 lượt Boss Lớp hôm nay",t:"v"},book:{e:"📕",n:"Sổ Hộ Nghèo",d:"Chuyển sang Nông Trại",t:"v"},
     j_bao:{e:"📰",n:"Báo cũ",t:"g",r:1},j_carton:{e:"📦",n:"Thùng carton",t:"g",r:1},j_dep_trai:{e:"🩴",n:"Dép trái",t:"g",r:1},j_dep_phai:{e:"🩴",n:"Dép phải",t:"g",r:1},j_ly:{e:"🥤",n:"Ly nhựa",t:"g",r:1},j_chai:{e:"🧴",n:"Chai nhựa",t:"g",r:1},j_xo:{e:"🪣",n:"Xô thủng",t:"g",r:2},j_lon:{e:"🥫",n:"Lon bẹp",t:"g",r:1},j_oc:{e:"🔩",n:"Ốc vít gỉ",t:"g",r:1},j_chao:{e:"🍳",n:"Chảo thủng",t:"g",r:2},j_noi:{e:"🍲",n:"Nồi méo",t:"g",r:1},j_muong:{e:"🥄",n:"Muỗng cong",t:"g",r:1},j_am:{e:"🫖",n:"Ấm nhôm móp",t:"g",r:2},j_dua:{e:"🥢",n:"Đũa lẻ",t:"g",r:1},j_but:{e:"✏️",n:"Bút chì cụt",t:"g",r:1},j_tay:{e:"🧽",n:"Cục tẩy mòn",t:"g",r:1},j_thuoc:{e:"📏",n:"Thước gãy",t:"g",r:2},j_vo:{e:"📓",n:"Vở nháp nhàu",t:"g",r:1},j_cap:{e:"🎒",n:"Cặp sách rách",t:"g",r:2},j_gau:{e:"🧸",n:"Gấu bông rách",t:"g",r:2},j_xe:{e:"🚗",n:"Xe đồ chơi gãy bánh",t:"g",r:2},j_bupbe:{e:"🪆",n:"Búp bê mất tóc",t:"g",r:2},j_quay:{e:"🪀",n:"Con quay",t:"g",r:1},j_radio:{e:"📻",n:"Radio cũ",t:"g",r:2},j_den:{e:"💡",n:"Bóng đèn cháy",t:"g",r:2},j_dt:{e:"☎️",n:"Điện thoại quay số",t:"g",r:2},j_tv:{e:"📺",n:"TV đen trắng",t:"g",r:3},j_long:{e:"🏮",n:"Đèn lồng rách",t:"g",r:2},j_quat:{e:"🪭",n:"Quạt giấy gãy",t:"g",r:2},j_lixi:{e:"🧧",n:"Bao lì xì cũ",t:"g",r:2},j_thuphap:{e:"🖌️",n:"Bức thư pháp nhòe",t:"g",r:3},j_amtra:{e:"🍵",n:"Ấm trà sứt",t:"g",r:3},j_binh:{e:"🏺",n:"Bình gốm sứt",t:"g",r:4},j_xu:{e:"🪙",n:"Đồng xu cổ",t:"g",r:4},j_tuong:{e:"🗿",n:"Tượng Di Lặc mẻ",t:"g",r:4},
     /* [v6] đồ riêng từng trò (m = trò rơi ra) */
@@ -19918,6 +19939,8 @@ window.addEventListener("DOMContentLoaded", () => {
     {k:"frog",i:"🐸",nm:"Ếch Qua Sông",d:"Nhảy lên đúng lá sen, sai là tõm!",c:"#c8f7c5",it:["m_sen","m_oc","m_can","m_vuongmien"]},
     {k:"memo",i:"🃏",nm:"Lật Thẻ Trí Nhớ",d:"Nhớ nhanh 4 thẻ rồi lật đúng thẻ",c:"#ffd9a8",it:["m_xucxac","m_co","m_ghep","m_matchuoc"]},
     {k:"listen",i:"🔊",nm:"Nghe Ve Chai",d:"Nghe bác đọc to, chọn chữ đúng",c:"#ffc9e6",it:["m_bang","m_tainghe","m_ken","m_chuong"]}];
+  /* [v68] 27 thẻ cho 🎯 Phiếu Chọn Thẻ (khớp CARDS của tab Thẻ Bài và vc_card_list() ở server) */
+  var VCARDS=[["thien_thach", "☄️", "Thiên Thạch Diệt Thế", "⚔️ Công kích", "atk"], ["ket_gioi", "🛡️", "Kết Giới Hộ Thân", "🛡️ Kháng", "def"], ["suoi_nguon", "💧", "Suối Nguồn Sinh Mệnh", "🛡️ Kháng", "def"], ["guong", "🪞", "Gương Thần Phản Chiếu", "🔄 Phản công", "cnt"], ["phuc_lanh", "🍀", "Phúc Lành Giáng Xuống", "🎲 Đặc biệt", "spc"], ["mua_xuan", "🌧️", "Mưa Xuân Cành Trúc", "🎲 Đặc biệt", "spc"], ["kiep_phu", "🏴‍☠️", "Kiếp Phú Cành Trúc", "⚔️ Công kích", "atk"], ["ban_tay_vang", "🖐️", "Bàn Tay Vàng", "⚔️ Công kích", "atk"], ["an_than", "🌫️", "Ẩn Thân Phù", "🛡️ Kháng", "def"], ["dong_tam", "🤝", "Đồng Tâm Kết Nghĩa", "🎲 Đặc biệt", "spc"], ["doi_van", "🔮", "Đổi Vận Bài", "🎲 Đặc biệt", "spc"], ["than_thau", "🥷", "Thần Thâu Cành Trúc", "⚔️ Công kích", "atk"], ["phong_an", "🔒", "Phong Ấn Thẻ", "⚔️ Công kích", "atk"], ["an_dau", "🕵️", "Ẩn Dấu Phù", "🎲 Đặc biệt", "spc"], ["thien_ly_nhan", "👁️", "Thiên Lý Nhãn", "🎲 Đặc biệt", "spc"], ["pha_gioi_chuy", "💥", "Phá Giới Chùy", "⚔️ Công kích", "atk"], ["truy_na", "📜", "Truy Nã Lệnh", "🎲 Đặc biệt", "spc"], ["phuc_thu", "🔥", "Phục Thù Lệnh", "⚔️ Công kích", "atk"], ["ban_sao", "🪞", "Bản Sao Ảo Ảnh", "🎲 Đặc biệt", "spc"], ["thanh_tay", "🌸", "Thanh Tẩy Phù", "🛡️ Kháng", "def"], ["am_duong", "☯️", "Âm Dương Đổ Vận", "🎲 Đặc biệt", "spc"], ["thien_co", "📖", "Thiên Cơ Tam Quyển", "🎲 Đặc biệt", "spc"], ["huyet_te", "🩸", "Huyết Tế", "🎲 Đặc biệt", "spc"], ["phong_toa", "🧊", "Phong Tỏa Ngân Khố", "⚔️ Công kích", "atk"], ["dong_quy", "☠️", "Đồng Quy Vu Tận", "🔄 Phản công", "cnt"], ["ngu_ong", "🎣", "Ngư Ông Đắc Lợi", "🎲 Đặc biệt", "spc"], ["hong_thuy", "🌊", "Đại Hồng Thủy", "⚔️ Công kích", "atk"]];
   function MD(k){return MODES.filter(function(m){return m.k===k;})[0]||MODES[0];}
   var TC={b:"#8bc34a",g:"#9e9e9e",x:"#22c55e",t:"#a855f7",v:"#f59e0b"},TN={b:"Trúc",g:"Ve chai",x:"Xanh",t:"Tím",v:"VÀNG"};
   var PK=[{n:25,i:"🛒",nm:"Xe đẩy",tg:"Chạy quanh xóm, nhẹ nhàng tình cảm",c:"#bde8ff"},{n:50,i:"🚲",nm:"Xe đạp",tg:"Đạp mỏi giò nhưng lụm đồ ngon hơn",c:"#c8f7c5"},
@@ -19996,6 +20019,8 @@ window.addEventListener("DOMContentLoaded", () => {
       +'<div class="vc-stage"><span class="vc-sun">☀️</span><span class="vc-cloud k1">☁️</span><span class="vc-cloud k2">☁️</span><span class="vc-bird">🐦</span><div class="vc-bub" id="vc-bub">'+esc(pick(SAY.lobby))+'</div><div class="vc-guy">'+guySvg()+'</div><div class="vc-cart">'+cartSvg()+'</div><div class="vc-pile">'+pile+'</div>'
       +'<span class="vc-fly" style="left:62%;top:30%">🪰</span><span class="vc-fly" style="left:80%;top:44%;animation-delay:-1.4s">🪰</span></div>'
       +'<div class="vc-chips"><span class="vc-chip">🛺 Hôm nay: '+(d.trips|0)+' chuyến</span><span class="vc-chip">💥 Lật xe: '+(d.crashes|0)+'</span><span class="vc-chip">🎋 +'+fmtN(d.got)+'</span></div><button class="vc-btn vc-rep" id="vc-rep">📲 Gửi báo cáo hôm nay cho Thầy (Zalo)</button></div>';
+    /* [v68] 🏅 mốc hằng ngày */
+    h+=dailyHtml(d);
     /* [v6] chọn trò chơi */
     var CM=c.modes||{};
     h+='<div class="vc-h">🎮 Chọn trò chơi</div><div class="vc-modes">';
@@ -20010,13 +20035,14 @@ window.addEventListener("DOMContentLoaded", () => {
     /* túi đồ */
     h+='<div class="vc-h">🎒 Túi Đồ</div><div class="vc-box"><div class="vc-inv">';
     var maxF=(d.farmLv|0)>=(d.farmMax|0||9),jd=!!d.jade,nhOn=d.nhOn!==false;
-    ["pest","ch_h","ch_t","ch_d","draw","sp","nh","lenh","book"].forEach(function(k){var n=inv(k),it=IT[k];
+    ["pest","ch_h","ch_t","ch_d","draw","sp","nh","pick","lenh","book"].forEach(function(k){var n=inv(k),it=IT[k];
       h+='<div class="vc-it'+(n?'':' off')+'"><span class="e">'+it.e+'</span><div><b>'+it.n+'</b><small>'+it.d+'</small>'
         +(k==="lenh"&&n?'<button class="vc-btn g" data-use="lenh" style="margin-top:4px"'+(d.lenhToday?' disabled':'')+'>'+(d.lenhToday?'Hôm nay đã dùng':'Dùng ngay')+'</button>':'')
         +(k==="draw"&&n?'<button class="vc-btn g" data-use="draw" style="margin-top:4px">🎴 Bốc ngay</button>':'')
         +(k==="book"&&n&&!maxF?'<button class="vc-btn g" data-use="book" style="margin-top:4px"'+(d.farmBk?' disabled':'')+'>'+(d.farmBk?'Nông Trại đã có sổ':'Gửi sang Nông Trại')+'</button>':'')
         +(k==="book"&&n&&maxF?'<small>Nông dân đã cấp tối đa — đổi lượt nhé:</small><div class="bt2"><button class="vc-btn g" data-swap="book:draw">⇄ 🎴 Lượt Bốc Thẻ</button>'+(!jd&&nhOn?'<button class="vc-btn g" data-swap="book:nh">⇄ 🔮 Lượt Ngũ Hành</button>':'')+'</div>':'')
         +(k==="sp"&&n?'<button class="vc-btn g" data-use="sp" style="margin-top:4px">🌟 Quay ngay</button>':'')
+        +(k==="pick"&&n?'<button class="vc-btn g" data-use="pick" style="margin-top:4px">🎯 Chọn thẻ</button>':'')
         +(k==="nh"&&n&&!jd?'<button class="vc-btn g" data-use="nh" style="margin-top:4px"'+(nhOn?'':' disabled')+'>'+(nhOn?'🔮 Quay ngay':'Chưa có Vòng Ngũ Hành')+'</button>':'')
         +(k==="nh"&&n&&jd?'<small>Bạn đã có Ngọc Bội — đổi lượt nhé:</small><div class="bt2">'+(!maxF?'<button class="vc-btn g" data-swap="nh:book">⇄ 📕 Sổ Hộ Nghèo</button>':'')+'<button class="vc-btn g" data-swap="nh:draw">⇄ 🎴 Lượt Bốc Thẻ</button></div>':'')
         +'</div><span class="n">×'+n+'</span></div>';});
@@ -20055,10 +20081,11 @@ window.addEventListener("DOMContentLoaded", () => {
       +'<li>🟣 <b>Tím</b>: 💰 Túi Trúc (xe 25: 50 · xe 50: 80 · xe 100: 150 · xe tải: 250) · 🌟 Chòm Sao (1 trong 12 cung, không có Xà Phu) · 🎴 Lượt Bốc Thẻ (cộng dồn, không tính lượt bốc hằng ngày; túi thẻ đầy thì chưa bốc được).</li>'
       +'<li>🟡 <b>Vàng</b>: 💎 Rương Vàng 500 Trúc · 🎫 Lệnh Bài Tái Chiến (+1 lượt Boss Lớp trong ngày dùng, mỗi ngày dùng 1) · 📕 Sổ Hộ Nghèo.</li>'
       +'<li>Giới hạn: Rương Vàng 1/tuần, Sổ Hộ Nghèo 1/tháng (trúng thêm sẽ thành Túi Trúc 50).</li>'
+      +'<li>🏅 <b>Mốc hằng ngày</b> (mọi trò, chỉ chuyến về đích): 50 chuyến gói 25 câu → 🌟 1 Lượt Quay Sao · gói 50 → 🌟 2 Lượt Quay Sao · gói 100 → 🎴 1 Lượt Bốc Thẻ · gói 200 → +2.000 Trúc + 🎯 Phiếu Chọn Thẻ (chọn 1 thẻ bất kỳ). Các lượt này không tính vào lượt miễn phí mỗi ngày.</li>'
       +'<li>Trả lời quá nhanh bất thường (dưới mức tối thiểu mỗi câu của từng trò) thì chuyến không được tính.</li>'
       +'<li>Về đích được chọn 1 trong 10 bao. Kết quả đã định sẵn từ lúc về đích — các bao còn lại mở ra cho vui thôi 😜</li>'
       +'<li>📣 Lụm được đồ khác Trúc ⇒ Bảng Tin mục <b>♻️ Ve Chai</b> báo cả lớp.</li></ul></details>';}
-  function useItem(k){if(st.busy)return;
+  function useItem(k){if(st.busy)return;if(k==="pick"){cardPicker();return;}
     if(k==="draw"){st.busy=true;call("vc_card_draw_p",{}).then(function(r){st.busy=false;
         if(r&&r.ok){toast("🎴 Bạn bốc được 1 thẻ mới! Vào tab 🃏 Thẻ Bài để xem và dùng nhé.","success");load(true);}
         else toast(r&&r.error==="bag_full"?"Túi thẻ đã đầy — hãy dùng hoặc bỏ 1 thẻ ở tab Thẻ Bài rồi bốc tiếp":"Không bốc được thẻ");}).catch(function(){st.busy=false;toast("Lỗi mạng");});return;}if(k==="lenh"&&!confirm("Dùng 🎫 Lệnh Bài Tái Chiến?\nHôm nay bạn được thêm 1 lượt đánh Boss Lớp (chỉ trong hôm nay)."))return;
@@ -20091,6 +20118,28 @@ window.addEventListener("DOMContentLoaded", () => {
       anim($("vcp-e"),[{transform:"scale(.3)"},{transform:"scale(1.25)",offset:.6},{transform:"scale(1)"}],500);
       if(res.big)tone([523,659,784,1046,1318],0.16,"triangle",65);else tone([660,880,1046],0.1,"triangle",50);
       var b=document.createElement("button");b.textContent="Tuyệt! Đóng";b.onclick=function(){o.remove();};$("vcp-b").appendChild(b);},wait);};}
+  /* ===== [v68] 🏅 MỐC HẰNG NGÀY ===== */
+  function rwTxt(rw){rw=rw||{};var a=[];if(rw.bamboo)a.push("+"+fmtN(rw.bamboo)+" 🎋");if(rw.sp)a.push("🌟 "+rw.sp+" Lượt Quay Sao");if(rw.draw)a.push("🎴 "+rw.draw+" Lượt Bốc Thẻ");if(rw.pick)a.push("🎯 Chọn 1 thẻ bất kỳ");return a.join(" + ");}
+  var MILE_I={25:"🥉",50:"🥈",100:"🥇",200:"🏆"};
+  function dailyHtml(d){var dl=d.daily;if(!dl||!dl.p)return"";var g=dl.goal||50,h='<div class="vc-h">🏅 Mốc hôm nay</div><div class="vc-box vc-daily">';
+    [25,50,100,200].forEach(function(pk){var o=dl.p[pk]||{},n=Math.min(o.n|0,g),pc=(n/g*100).toFixed(1);
+      h+='<div class="vc-ml'+(o.done?' done':'')+'"><span class="mi">'+MILE_I[pk]+'</span><div class="mb"><div class="mt"><b>'+g+' chuyến gói '+pk+' câu</b><span>'+(o.done?'✅ Đã nhận':(o.n|0)+'/'+g)+'</span></div>'
+        +'<div class="bar"><i style="width:'+pc+'%"></i></div><small>🎁 '+rwTxt(o.rw)+'</small></div></div>';});
+    return h+'<p class="vc-note">Tính <b>mọi trò</b>, chỉ chuyến <b>về đích</b>. Tự nhận thưởng khi đủ mốc · làm mới lúc 00:00 mỗi ngày. Lượt Quay Sao / Bốc Thẻ <b>không tính</b> vào lượt miễn phí hằng ngày.</p></div>';}
+  function newMiles(prev,next){var out=[];try{[25,50,100,200].forEach(function(pk){var a=prev&&prev.p&&prev.p[pk],b=next&&next.p&&next.p[pk];if(b&&b.done&&!(a&&a.done))out.push({pk:pk,rw:b.rw});});}catch(e){}return out;}
+  /* ===== [v68] 🎯 PHIẾU CHỌN THẺ ===== */
+  function cardPicker(){var o=document.createElement("div");o.id="vc-pop";var KN={atk:"⚔️ Công kích",def:"🛡️ Kháng",cnt:"🔄 Phản công",spc:"🎲 Đặc biệt"},grp={atk:[],def:[],cnt:[],spc:[]};
+    VCARDS.forEach(function(c){(grp[c[4]]||grp.spc).push(c);});
+    var h='<div class="box vc-pick"><h3>🎯 Chọn 1 thẻ bất kỳ</h3><p style="text-align:center">Bấm vào thẻ muốn lấy. Túi thẻ đầy thì đóng lại, dùng bớt thẻ rồi chọn sau — phiếu vẫn còn nguyên.</p>';
+    ["atk","def","cnt","spc"].forEach(function(k){if(!grp[k].length)return;h+='<div class="pg">'+KN[k]+'</div><div class="pgrid">'+grp[k].map(function(c){return'<button class="pc" data-c="'+c[0]+'"><span>'+c[1]+'</span><b>'+esc(c[2])+'</b></button>';}).join("")+'</div>';});
+    h+='<button id="vcp-x" style="background:#fff">Để sau</button></div>';o.innerHTML=h;document.body.appendChild(o);
+    var close=function(){o.remove();};o.onclick=function(e){if(e.target===o)close();};$("vcp-x").onclick=close;
+    Array.prototype.forEach.call(o.querySelectorAll(".pc"),function(b){b.onclick=function(){var id=b.getAttribute("data-c"),c=VCARDS.filter(function(x){return x[0]===id;})[0];
+      if(st.busy||!confirm("Dùng 🎯 Phiếu Chọn Thẻ để lấy "+c[1]+" "+c[2]+"?"))return;st.busy=true;
+      call("vc_card_pick_p",{p_card:id}).then(function(r){st.busy=false;
+        if(r&&r.ok){close();if(r.state)st.d=r.state;var y=window.scrollY;draw();window.scrollTo(0,y);toast("🎯 Đã bỏ "+c[1]+" "+c[2]+" vào túi thẻ! Vào tab 🃏 Thẻ Bài để dùng nhé.","success");tone([523,659,784,1046],0.12,"triangle",55);}
+        else{var m={bag_full:"Túi thẻ đang đầy — dùng hoặc bỏ bớt 1 thẻ ở tab Thẻ Bài rồi chọn sau nhé (phiếu vẫn còn)",none:"Bạn không có Phiếu Chọn Thẻ",bad_card:"Thẻ này không chọn được"};toast(m[r&&r.error]||"Không chọn được thẻ");}})
+        .catch(function(e){st.busy=false;toast(isNoFn(e)?"Thầy cô cần chạy SQL Ve Chai v7 (mốc hằng ngày)":"Lỗi mạng");});};});}
   /* 📲 Báo cáo hôm nay (từ 00:00 giờ VN) — số liệu lấy từ server */
   function report(){if(st.busy)return;st.busy=true;
     call("vc_report_p",{}).then(function(r){st.busy=false;if(!r||!r.ok){toast("Không lấy được báo cáo");return;}
@@ -20099,6 +20148,7 @@ window.addEventListener("DOMContentLoaded", () => {
       var txt="♻️ BÁO CÁO LỤM VE CHAI HÔM NAY\nHọc viên: "+nm+"\nLớp: "+(state.currentClassName||"")+"\nNgày "+r.date+" · từ 00:00 đến "+r.time+"\n━━━━━━━━━━━━━━\n"
         +"🏁 Về đích: "+(r.fin|0)+" chuyến\n   25 câu: "+(r.p25|0)+" chuyến\n   50 câu: "+(r.p50|0)+" chuyến\n   100 câu: "+(r.p100|0)+" chuyến\n   200 câu: "+(r.p200|0)+" chuyến\n"
         +(r.modes?"🎮 Theo trò: 📝 Cổ Điển "+(r.modes.quiz|0)+" · 🛒 Hứng "+(r.modes.catch|0)+" · 🐸 Ếch "+(r.modes.frog|0)+" · 🃏 Lật Thẻ "+(r.modes.memo|0)+" · 🔊 Nghe "+(r.modes.listen|0)+"\n":"")
+        +(function(){var dl=st.d&&st.d.daily;if(!dl||!dl.p)return"";var g=dl.goal||50;return"🏅 Mốc hôm nay: "+[25,50,100,200].map(function(pk){var o=dl.p[pk]||{};return pk+" câu "+(o.done?"✅":Math.min(o.n|0,g)+"/"+g);}).join(" · ")+"\n";})()
         +"💥 Lật xe / bỏ về: "+(r.crash|0)+" chuyến\n📝 Tổng câu đã làm: "+ans+" câu\n   ✅ Đúng "+ok+" · ❌ Sai "+(ans-ok)+" · Tỉ lệ đúng "+pct+"%"+(rank?"\n"+rank:"");
       var o=document.createElement("div");o.id="vc-repov";o.innerHTML='<div class="box"><h3>📲 Báo cáo hôm nay</h3><pre>'+esc(txt)+'</pre><div class="bt"><button class="vc-btn g" id="vcr-z">📋 Copy & mở Zalo</button><button class="vc-btn" id="vcr-c">📋 Chỉ copy</button><button class="vc-btn" id="vcr-x" style="background:#fff">Đóng</button></div></div>';
       document.body.appendChild(o);var close=function(){o.remove();};o.onclick=function(e){if(e.target===o)close();};$("vcr-x").onclick=close;
@@ -20218,7 +20268,7 @@ window.addEventListener("DOMContentLoaded", () => {
       else{pad.classList.add("bad");fg.innerHTML="<span>💦</span>";if(fg.animate)fg.animate([{opacity:1},{opacity:0}],{duration:600,fill:"forwards",delay:200});}
       judge(ok,ok?200:500);},RM?0:430);}
   /* 🃏 Lật Thẻ: nhớ 4 thẻ, úp lại, lật đúng thẻ có nghĩa được hỏi */
-  function qMemo(){var q=mkQ(4,1);T.q=q;var box=$("vr-q"),P=RM?2200:Math.max(1400,2000-Math.floor(T.i/20)*100);
+  function qMemo(){var q=mkQ(4,1);T.q=q;var box=$("vr-q"),P=5000;
     box.innerHTML='<div class="qt" id="vr-mt">👀 Nhớ nhanh vị trí 4 chữ!</div><div class="mbar"><i id="vr-mb"></i></div><div class="qp" id="vr-mp" style="min-height:40px;margin:2px 0 6px"><div class="mn" style="opacity:.35">…</div></div>'
       +'<div class="tbl"><div class="mm">'+q.o.map(function(x,k){return'<button class="mc" data-k="'+k+'" disabled><span class="inr"><span class="fa"><b>'+esc(x.hanzi)+'</b>'+(x.pinyin?'<small>'+esc(x.pinyin)+'</small>':'')+'</span><span class="bk2"><i>♻️</i><em>?</em></span></span></button>';}).join("")+'</div></div>';
     var mb=$("vr-mb");if(mb&&mb.animate)mb.animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:P,easing:"linear",fill:"forwards"});
@@ -20290,7 +20340,8 @@ window.addEventListener("DOMContentLoaded", () => {
     /* [v6] server tính thời gian tối thiểu mỗi câu theo trò: về đích quá sớm thì chờ thêm cho đủ (có dư 1,5 giây) */
     var cm=((st.d&&st.d.cfg&&st.d.cfg.modes)||{})[T.mode]||{},sec=+cm.sec||0.8,need=(!quit&&T.bad<=T.w&&T.i>=T.n)?(T.n*sec*1000+1500-(Date.now()-T.t0)):0;
     if(need>0&&q)q.innerHTML='<div class="qt" style="padding:20px">Bác đang cân ve chai… ⚖️ đợi xíu nha!</div>';
-    new Promise(function(r){setTimeout(r,Math.max(0,need));}).then(function(){return send(1);}).then(function(r){if(r&&r.state)st.d=r.state;if(!r||!r.ok){crashCard("Không gửi được kết quả","Mạng chập chờn, thử lại nhé.");return;}
+    new Promise(function(r){setTimeout(r,Math.max(0,need));}).then(function(){return send(1);}).then(function(r){var pd=st.d&&st.d.daily;if(r&&r.state)st.d=r.state;
+      T.miles=newMiles(pd,st.d&&st.d.daily);T.miles.forEach(function(m,i){setTimeout(function(){toast("🏅 Cán mốc "+((st.d.daily||{}).goal||50)+" chuyến gói "+m.pk+" câu hôm nay! Nhận "+rwTxt(m.rw),"success");},i*1500);});if(!r||!r.ok){crashCard("Không gửi được kết quả","Mạng chập chờn, thử lại nhé.");return;}
       if(r.crash){crashCard(r.why==="quit"?"🏳️ BỎ VỀ!":(r.why==="fast"?"🤨 NHANH QUÁ!":th(T.mode).cr),r.why==="fast"?"Trả lời nhanh bất thường ("+MD(T.mode).nm+" cần ít nhất "+String((((st.d&&st.d.cfg&&st.d.cfg.modes)||{})[T.mode]||{}).sec||0.8).replace(".",",")+" giây/câu) nên chuyến này không được tính.":(r.why==="expired"?"Chuyến đi quá 2 tiếng nên không được tính.":pick(SAY.crash)));return;}
       setTimeout(function(){bagsCard(r.res);},RM?0:700);}).catch(function(){crashCard("Không gửi được kết quả","Mạng chập chờn, thử lại nhé.");});}
   function crashCard(t,msg){var host=document.querySelector("#vc-run .in");if(!host)return;var c=document.createElement("div");c.className="ov";
@@ -20327,6 +20378,7 @@ window.addEventListener("DOMContentLoaded", () => {
       if(res.t==="v"){tone([523,659,784,1046,1318],0.16,"triangle",65);burstAt(p.firstChild,["🎉","✨","💎","🎊"],26);}else if(res.t==="t"){tone([523,659,784,1046],0.12,"triangle",55);burstAt(p.firstChild,["✨","⭐"],14);}else tone([660,880],0.08,"sine",40);
       var miss=0;others.forEach(function(i,n){setTimeout(function(){reveal(bags[i],dec[i],false);if((dec[i].t==="t"||dec[i].t==="v")&&val(dec[i])>val(res)){miss++;bags[i].insertAdjacentHTML("beforeend",'<span class="sx">'+(dec[i].t==="v"?"😱 Suýt nữa!":"Tiếc quáaa!")+'</span>');anim(bags[i],[{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],300,{iterations:2});}},(RM?0:700)+n*110);});
       setTimeout(function(){if(res.t!=="v"){var gv=others.filter(function(i){return dec[i].t==="v"&&val(dec[i])>val(res);})[0];if(gv!=null){var it=IT[dec[gv].k]||{};var cm=document.createElement("p");cm.innerHTML='<b>👴 Trời ơi, bao số '+(gv+1)+' là '+esc(it.e+" "+it.n)+' kìa!!! Thôi chạy chuyến nữa đi con! 😭</b>';p.appendChild(cm);}}
+        if(T.miles&&T.miles.length){var mm=document.createElement("div");mm.className="vc-mile";mm.innerHTML=T.miles.map(function(m){return'<b>'+MILE_I[m.pk]+' CÁN MỐC '+((st.d.daily||{}).goal||50)+' CHUYẾN GÓI '+m.pk+' CÂU!</b><span>Nhận: '+esc(rwTxt(m.rw))+'</span>';}).join("");p.appendChild(mm);burstAt(mm,["🏅","✨","🎉","⭐"],20);tone([523,659,784,1046,1318],0.16,"triangle",65);}
         var bt=document.createElement("div");bt.className="btns";bt.innerHTML='<button class="gh" id="vr-x">🏠 Về bãi</button><button id="vr-ag">🔁 Chạy chuyến nữa ('+T.n+' câu)</button>';p.appendChild(bt);
         $("vr-x").onclick=closeTrip;$("vr-ag").onclick=function(){var n=T.n;closeTrip();startTrip(n);};if(res.t!=="b")refreshPouch();else refreshPouch();},(RM?0:700)+others.length*110+300);},RM?0:850);}
   function reveal(b,r,mine){var L=label(r);b.style.animation="none";b.classList.remove("dim");b.innerHTML='<span class="rv" style="--rc:'+TC[r.t]+'"><b>'+L.e+'</b><small>'+esc(L.n)+'</small></span>';
