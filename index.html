@@ -2771,7 +2771,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261210t"; /* + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261210u"; /* + 📜 Boss: bảng ghi công tuần + 🏅 Mốc Ve Chai hằng ngày + 🎯 Phiếu Chọn Thẻ + Lật Thẻ xem 5 giây + sửa bao mở bị kéo dài + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -18539,6 +18539,17 @@ window.addEventListener("DOMContentLoaded", () => {
 .bt-bosshp{margin-top:8px;height:14px;border-radius:999px;background:#0008;border:2px solid #fff3;overflow:hidden;position:relative}
 .bt-bosshp i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ff4d6d,#ff8a3d 55%,#ffd36b);transition:width .35s ease-out}
 .bt-bosshp.sh i{background:linear-gradient(90deg,#7cc7f0,#b9e4ff)}
+/* [Boss v6 · 10/12] 📜 bảng ghi công tuần này */
+.bz-htabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.bz-htabs button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e8e2ff;font:800 12.5px "Baloo 2",system-ui;cursor:pointer}
+.bz-htabs button small{font:600 10.5px system-ui;opacity:.75}
+.bz-htabs button.on{background:linear-gradient(135deg,#ffd84d,#ff9f43);color:#3a2a14;border-color:#ffd84d;box-shadow:0 0 12px rgba(255,216,77,.45)}
+.bz-hhead{margin:2px 0 8px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.06);border-left:4px solid var(--ec,#ffd84d);font-size:13px;color:#e8e2ff}
+.bz-hsum{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bz-hsum span{flex:1;min-width:70px;text-align:center;padding:5px 4px;border-radius:12px;background:rgba(0,0,0,.22)}
+.bz-hsum span b{display:block;font:800 15px "Baloo 2",system-ui;color:#ffd84d}
+.bz-hsum span small{font-size:10.5px;opacity:.75}
+.bz-hsum span.me b{color:#9ff0c0}
 /* [Boss v5 · 10/12] 🛡️ KHIÊN THẦN BẢN MỆNH */
 .bz-hpbar>s,.bt-bosshp s{position:absolute;left:0;top:3px;bottom:3px;border-radius:999px;text-decoration:none;z-index:2;transition:width .5s ease-out;
   background:linear-gradient(90deg,#1d4ed8,#38bdf8 60%,#a5f3fc);box-shadow:0 0 10px #38bdf8,inset 0 0 0 2px rgba(255,255,255,.55);animation:bz-gsglow 1.4s ease-in-out infinite}
@@ -19034,6 +19045,8 @@ window.addEventListener("DOMContentLoaded", () => {
       d.rounds.forEach(function(x){var bb=BOSSN[x.b]||BOSSN[0];if(x.rw!=null)tot+=x.rw;
         h+='<div class="bz-cr"><span class="ic" style="--ec:'+EL[bb.e].c+'">'+(x.st==="sealed"?"🕯️":"✅")+'</span><span class="nm"><b>'+esc(bb.n)+'</b><small>'+(x.n?'Phục Thù #'+x.n:'Boss chính')+(x.k?' · ⚔️ '+esc(nameOf(x.k)):'')+'</small></span><span class="rw">'+(x.rw!=null?'+'+fmtN(x.rw)+' 🎋':'<small>chưa góp sức</small>')+'</span></div>';});
       h+='<p class="bz-note">Tổng bạn đã nhận tuần này: <b>+'+fmtN(tot)+' 🎋</b>'+(d.st==="alive"?' — hạ tiếp boss phục thù để nhận thêm!':'')+'</p></div>';}
+    /* [v69] 📜 bảng ghi công tuần này */
+    if(d.hist&&d.hist.length)h+='<div class="bz-sec bz-board bz-hist" id="bz-hist">'+histHtml(d)+'</div>';
     /* hiến tế */
     if(sacWin){var leg=me.tier==="l";
       h+='<div class="bz-sac"><h4>⚠️ Boss sắp bỏ trốn!</h4><p>Còn <b>'+fmtT(d.close-t)+'</b>. Cần <b>1 bạn có Linh Thú Truyền Thuyết hiến tế</b> để phong ấn boss — cả lớp sẽ nhận <b>đủ 100% phần thưởng</b>.</p>'
@@ -19070,10 +19083,24 @@ window.addEventListener("DOMContentLoaded", () => {
       +'<span class="dm">'+fmtN(r.d)+'<small>'+r.r+' lượt'+(r.w!=null?' · <em>+'+fmtN(r.w)+'🎋</em>':'')+'</small></span></div>';});
     h+='</div>'+rulesHtml();
     root.innerHTML=h;
-    bindTabs(root);var x;if(x=$("bz-go"))x.onclick=function(){prep();};if(x=$("bz-sac"))x.onclick=sacrifice;
+    bindTabs(root);bindHist();var x;if(x=$("bz-go"))x.onclick=function(){prep();};if(x=$("bz-sac"))x.onclick=sacrifice;
     if(x=$("bz-lenh"))x.onclick=function(){if(st.busy||!confirm("Dùng 🎫 Lệnh Bài Tái Chiến? Hôm nay bạn được thêm 1 lượt đánh Boss Lớp."))return;st.busy=true;
       call("vc_use_p",{p_item:"lenh"}).then(function(r){st.busy=false;if(r&&r.ok){toast("🎫 Đã dùng Lệnh Bài! Xuất chiến thêm 1 lượt nào ⚔️","success");load(true);}else toast(r&&r.error==="lenh_used"?"Hôm nay bạn đã dùng Lệnh Bài rồi":"Không dùng được Lệnh Bài");}).catch(function(){st.busy=false;toast("Lỗi mạng");});};
     var rl=root.querySelector(".bz-rules");if(rl)rl.addEventListener("toggle",function(){st.rulesOpen=rl.open;});}
+  /* ===== [v69] 📜 BẢNG GHI CÔNG TUẦN NÀY: sát thương + Trúc từng bạn của mỗi boss đã hạ / phong ấn (server chỉ trả tuần hiện tại) ===== */
+  function histHtml(d){var H=d.hist||[];if(!H.length)return"";var sel=st.histSel;if(sel==null||!H.some(function(x){return x.n===sel;}))sel=H[H.length-1].n;
+    var x=H.filter(function(y){return y.n===sel;})[0],bb=BOSSN[x.b]||BOSSN[0],rows=x.rows||[],top=rows.length?Math.max(1,rows[0].d):1,td=0,tw=0,mi=0;
+    rows.forEach(function(r,k){td+=r.d||0;tw+=r.w||0;if(r.u===state.username)mi=k+1;});
+    var h='<h4>📜 Bảng ghi công tuần này</h4>';
+    if(H.length>1)h+='<div class="bz-htabs">'+H.map(function(y){var b2=BOSSN[y.b]||BOSSN[0];return'<button class="'+(y.n===sel?'on':'')+'" data-hn="'+y.n+'">'+(y.st==="sealed"?"🕯️ ":"✅ ")+(y.n?'Phục Thù #'+y.n:'Boss chính')+'<small>'+esc(b2.n)+'</small></button>';}).join("")+'</div>';
+    h+='<div class="bz-hhead" style="--ec:'+EL[bb.e].c+'"><b>'+esc(bb.n)+'</b> · '+(x.n?'Phục Thù #'+x.n:'Boss chính')+' · '+(x.st==="sealed"?'🕯️ Phong ấn nhờ <b>'+esc(nameOf(x.sac))+'</b>':'⚔️ Kết liễu: <b>'+esc(nameOf(x.k||""))+'</b>')
+      +'<div class="bz-hsum"><span>💥 <b>'+fmtN(td)+'</b><small>tổng sát thương</small></span><span>🎋 <b>'+fmtN(tw)+'</b><small>cả lớp nhận</small></span><span>👥 <b>'+rows.length+'</b><small>bạn góp sức</small></span>'+(mi?'<span class="me">🏅 <b>#'+mi+'</b><small>hạng của bạn</small></span>':'')+'</div></div>';
+    if(!rows.length)h+='<p class="bz-note">Không có ai góp sức cho boss này.</p>';
+    rows.forEach(function(r,k){var a=animalInfo(r.a,null);h+='<div class="bz-r'+(r.u===state.username?" me":"")+'"><span class="rk">'+(k<3?["🥇","🥈","🥉"][k]:k+1)+'</span><span class="ic" style="--ac:'+a.color+'">'+a.icon+'</span>'
+      +'<span class="nm"><b>'+esc(nameOf(r.u))+(r.u===x.sac?' 🕯️':'')+(r.u===x.k?' ⚔️':'')+'</b><i style="width:'+Math.max(3,(r.d||0)/top*100).toFixed(1)+'%"></i></span>'
+      +'<span class="dm">'+fmtN(r.d||0)+'<small>'+(r.r|0)+' lượt · <em>'+(r.w!=null?'+'+fmtN(r.w)+'🎋':'chưa chia')+'</em></small></span></div>';});
+    return h+'<p class="bz-note">Bảng ghi lại mọi boss đã hạ trong tuần · tự làm mới khi boss tuần sau xuất hiện (thứ Hai 06:00).</p>';}
+  function bindHist(){var box=$("bz-hist");if(!box)return;Array.prototype.forEach.call(box.querySelectorAll("[data-hn]"),function(b){b.onclick=function(){st.histSel=+b.getAttribute("data-hn");box.innerHTML=histHtml(st.d);bindHist();};});}
   /* Mỗi 30 giây: chỉ cập nhật dòng đếm ngược, KHÔNG vẽ lại cả trang (tránh nhảy trang khi đang đọc luật chơi).
      Chỉ vẽ lại toàn bộ khi bước sang giai đoạn mới (tới giờ hiến tế / boss bỏ trốn). */
   function refreshClock(){var d=st.d;if(!d||d.none||d.st!=="alive")return;var t=nowS(),sac=t>=d.sacFrom,phase=t>=d.close?2:(sac?1:0);
