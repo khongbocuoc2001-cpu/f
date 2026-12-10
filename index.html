@@ -2771,7 +2771,7 @@ const ANSWER_SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQYTWaCo
    APP_BUILD_ID trong file mới tải từ server; khác nhau -> tự tải lại,
    KHÔNG phụ thuộc mốc hash lưu trong localStorage. Nếu lỡ quên đổi thì
    cơ chế so hash toàn file bên dưới vẫn chạy như cũ làm lớp dự phòng: */
-const APP_BUILD_ID = "20261210l"; /* + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
+const APP_BUILD_ID = "20261210o"; /* + 🔊 sửa giọng đọc Android + 🔊 Nghe Ve Chai: hướng dẫn mở Chrome trên Android + 🛡️ Khiên Thần Bản Mệnh (Boss v5) + 🧺 phương tiện riêng từng trò + 🎨 Ve Chai giao diện vui nhộn + 🎮 Ve Chai v6: 5 trò chơi + đồ sưu tầm riêng từng trò + đổi lượt + 🐼 Vườn Trúc ánh trăng + 📢 Bảng Tin Loa Làng + 🎮 Trò chơi Hội Đêm Trăng + ♻️ Ve Chai v5 + 🃏 Thẻ Bài huyền ảo + bốc thẻ 3D + 🏆 BXH "Đấu Trường Ngân Hà" */ /* [09/12] Boss Lớp v4 (bùa, boss ra chiêu & biến hình, biết nói, Boss Phục Thù) + 🏯 Tháp Luyện Ngục + Bảng Tin tách riêng (thêm mục Tháp) */ /* [09/12] nông trại v39: 4 loại cây, phân bón tri thức, cây vàng, bù nhìn/chó */
 
 /* ==== SUPABASE (Bước 2) ====
    Dán Project URL + anon key của bạn vào đây — lấy ở Supabase Dashboard
@@ -5748,13 +5748,23 @@ function playSound(kind) {
   else if (kind === "pass") playTone([784, 988, 1318.5], 0.15, "sine", 100);
 }
 
+/* [10/12] sửa cho Android Chrome: chọn hẳn giọng tiếng Trung (máy Samsung mặc định Samsung TTS thường không có),
+   và không cancel() rồi speak() liền tay (Chrome Android hay nuốt mất câu). */
 function speak(text) {
-  if (!("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+  const ss = window.speechSynthesis;
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "zh-CN";
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(u);
+  u.lang = "zh-CN"; u.rate = 0.9;
+  try {
+    const vs = (ss.getVoices() || []).filter(v => /^(zh|cmn)/i.test(String(v.lang || "").replace(/_/g, "-")));
+    const v = vs.filter(x => /cn|hans/i.test(String(x.lang).replace(/_/g, "-"))).sort((a, b) => (/google/i.test(b.name) ? 1 : 0) - (/google/i.test(a.name) ? 1 : 0))[0] || vs[0];
+    if (v) { u.voice = v; u.lang = v.lang; }
+  } catch (e) {}
+  const busy = ss.speaking || ss.pending;
+  if (busy) ss.cancel();
+  setTimeout(() => { try { if (ss.paused) ss.resume(); ss.speak(u); } catch (e) {} }, busy ? 150 : 0);
 }
+try { if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", () => {}); } } catch (e) {}
 
 /* =========================================================
    MULTI-CLASS DATA ACCESS
@@ -19010,7 +19020,6 @@ window.addEventListener("DOMContentLoaded", () => {
     h+='<div class="bz-hp"><div class="bz-hpbar'+(d.shield?" sh":"")+'"><b style="width:'+pct.toFixed(2)+'%"></b><i style="width:'+pct.toFixed(2)+'%"></i>'+(live&&d.gs>0?'<s style="width:'+(d.gs/d.hpMax*100).toFixed(2)+'%"></s>':'')+(live&&d.gsCan?'<u class="gt" style="left:'+((d.gsCfg||{}).trig||20)+'%"></u>':'')+'<u style="left:25%"></u><u style="left:50%"></u><u style="left:75%"></u></div>'
       +'<div class="bz-hptx"><span>❤️ <b>'+fmtN(d.hp)+'</b> / '+fmtN(d.hpMax)+'</span><span>'+(d.shield?'🛡️ Đang dựng giáp tới 24:00':pct.toFixed(1)+'%')+'</span></div>'
       +(live&&d.gs>0?'<div class="bz-gsline">🛡️ KHIÊN THẦN BẢN MỆNH: <b>'+fmtN(d.gs)+'</b> / '+fmtN(d.gsMax)+' — phá vỡ khiên rồi mới đánh vào máu được!</div>'
-        :live&&d.gsCan?'<div class="bz-gsline can">🛡️ Boss còn giữ Khiên Thần: tụt dưới '+((d.gsCfg||{}).trig||20)+'% máu trong <b>'+fmtT(d.gsUntil-t)+'</b> tới sẽ bật khiên '+((d.gsCfg||{}).pct||40)+'% máu</div>'
         :live&&d.gsMax>0?'<div class="bz-gsline brk">🛡️💥 Khiên Thần đã bị phá vỡ'+(d.gsBy?' bởi <b>'+esc(d.gsBy)+'</b>':'')+' — boss hết khiên rồi!</div>':'')+'</div>';
     h+='<div class="bz-row"><span class="bz-chip" style="border-color:'+wk.c+'">😱 Sợ hệ '+wk.i+' '+wk.n+'</span><span class="bz-chip" style="border-color:'+sp.c+'">🤝 Trợ lực: '+sp.i+' '+sp.n+'</span></div>';
     var bf=[];if(d.tro)bf.push('<span class="bz-chip g">🤝 Trợ lực ×'+d.tro+' (+'+(d.tro*5)+'%)</span>');if(d.hl)bf.push('<span class="bz-chip g">👑 Uy Áp ×'+d.hl+' (+'+(d.hl*10)+'%)</span>');
@@ -19685,6 +19694,10 @@ window.addEventListener("DOMContentLoaded", () => {
 #vc-pop .big{font-size:76px;line-height:1.1;display:block;margin:6px 0}
 #vc-pop b.nm{display:block;font:800 19px "Baloo 2";margin-top:2px}
 #vc-pop p{font-size:13.5px;margin:6px 0}
+#vc-pop .tbt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+#vc-pop .pb{display:inline-block;margin:0;border:2.5px solid #3a2a14;border-radius:999px;padding:9px 16px;font:800 14px "Baloo 2";background:#ffd84d;color:#3a2a14;text-decoration:none;box-shadow:0 3px 0 #3a2a14;cursor:pointer}
+#vc-pop .pb.g{background:#7ee08a}
+#vc-pop p{text-align:left;line-height:1.45}
 #vc-pop button{margin-top:10px;border:2.5px solid #3a2a14;border-radius:999px;padding:8px 18px;font:800 14px "Baloo 2";background:#ffd84d;box-shadow:0 3px 0 #3a2a14;cursor:pointer}
 @keyframes vc-drift{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px) translateY(-3px)}}
 @keyframes vc-sink{to{transform:translateY(40px) scale(.6);opacity:0}}
@@ -19988,7 +20001,7 @@ window.addEventListener("DOMContentLoaded", () => {
     h+='<div class="vc-h">🎮 Chọn trò chơi</div><div class="vc-modes">';
     MODES.forEach(function(m){var mx=((CM[m.k]||{}).mx);if(mx==null)mx=(m.k==="quiz"?5:45);
       h+='<button class="vc-mode'+(st.mode===m.k?' on':'')+'" data-mode="'+m.k+'" style="--mc:'+m.c+'"><span class="ic">'+m.i+'</span><b>'+m.nm+'</b><small>'+m.d+'</small>'
-        +'<span class="dr">'+(m.k==="quiz"?'Rơi thêm: '+IT.m_bangkhen.e+' ('+mx+'%)':'Đồ riêng '+mx+'%: '+m.it.map(function(k){return IT[k].e;}).join(""))+'</span></button>';});
+        +(m.k==="listen"&&!("speechSynthesis" in window)?'<span class="dr" style="background:#ffe0e0;border-color:#c00;color:#900">⚠️ Trình duyệt này không đọc được — mở bằng Chrome</span>':'')+'<span class="dr">'+(m.k==="quiz"?'Rơi thêm: '+IT.m_bangkhen.e+' ('+mx+'%)':'Đồ riêng '+mx+'%: '+m.it.map(function(k){return IT[k].e;}).join(""))+'</span></button>';});
     h+='</div><p class="vc-note">Khi bao ra ⚪ ve chai, có tỉ lệ ra <b>đồ sưu tầm RIÊNG của trò đang chơi</b> — muốn gom bộ nào thì chơi đúng trò đó nha!</p>';
     h+='<div class="vc-h">'+th(st.mode).h+'</div><div class="vc-pick">Đang chơi: '+MD(st.mode).i+' '+MD(st.mode).nm+' — bấm '+th(st.mode).v+' để xuất phát</div><div class="vc-packs pm-'+st.mode+'">';
     pk(st.mode).forEach(function(p){var o=P[p.n]||{};h+='<button class="vc-pack" data-n="'+p.n+'" style="--pc:'+p.c+'">'+(p.n===200?'<span class="hot">ĐỒ XỊN!</span>':'')+'<span class="ic">'+p.i+'</span><b>'+p.nm+'</b><small>'+p.n+' câu · được sai '+(o.w||0)+'</small><small class="bb">🎋 '+((o.b||[1,3])[0])+'–'+((o.b||[1,3])[1])+' Trúc</small><i>'+p.tg+'</i>'
@@ -20100,9 +20113,11 @@ window.addEventListener("DOMContentLoaded", () => {
       if(r&&r.ok){st.d=r.state;draw();refreshPouch();toast("🎉 Đổi bộ sưu tập ve chai: "+r.got,"success");}else toast("Chưa đủ bộ");}).catch(function(){st.busy=false;toast("Lỗi mạng");});}
   /* ---------- CHUYẾN XE ---------- */
   var T=null;
-  function startTrip(n){if(st.busy)return;var W=words();if(W.length<4){toast("Lớp chưa có đủ từ vựng (cần ít nhất 4 từ)");return;}
+  var lastN=25;function startTripForce(){startTrip(lastN);}
+  function startTrip(n){if(st.busy)return;lastN=n;var W=words();if(W.length<4){toast("Lớp chưa có đủ từ vựng (cần ít nhất 4 từ)");return;}
     var md=st.mode||"quiz";
-    if(md==="listen"&&!("speechSynthesis" in window)){toast("Máy này không đọc được tiếng Trung 🔇 — chọn trò khác nhé");return;}
+    if(md==="listen"&&!st.ttsTry){var tc=ttsCheck();if(tc!==true){noTtsPop(tc);return;}}
+    if(md==="listen")ttsUnlock();
     st.busy=true;lsSet("vc_pack",n);
     var go=function(r){st.busy=false;if(!r||!r.ok){toast(r&&r.error==="bad_mode"?"Server chưa có trò này (thầy cô cần chạy SQL Ve Chai v6)":"Không xuất phát được");return;}
       T={n:n,w:r.w,W:W,deck:shuf(W.slice()),di:0,seq:"",i:0,bad:0,streak:0,done:false,lock:true,load:0,mode:r.mode||md,t0:Date.now(),qid:0,lane:1,tm:[]};openTrip();};
@@ -20110,6 +20125,33 @@ window.addEventListener("DOMContentLoaded", () => {
       /* server còn bản v5 (chưa có p_mode): trò Cổ Điển vẫn chạy được */
       if(isNoFn(e)&&md==="quiz")return call("vc_start_p",{p_pack:n}).then(go).catch(function(){st.busy=false;toast("Lỗi mạng");});
       st.busy=false;toast(isNoFn(e)?"Thầy cô cần chạy SQL Ve Chai v6 để chơi trò mới 🎮":"Lỗi mạng");});}
+  /* [v65] kiểm tra giọng đọc: Android mở web trong Zalo / Messenger / Facebook (WebView) KHÔNG có speechSynthesis;
+     iPhone thì có. Chrome / Samsung Internet thì có nhưng có máy chưa cài giọng tiếng Trung. */
+  function ttsCheck(){if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return"none";
+    try{var v=speechSynthesis.getVoices()||[];if(v.length&&!v.some(function(x){return /^(zh|cmn|yue)/i.test(String(x.lang||"").replace(/_/g,"-"))||/chinese|中文|普通话|國語|粵語/i.test(x.name||"");}))return"novoice";}catch(e){}return true;}
+  try{if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){try{speechSynthesis.getVoices();}catch(e){}};}}catch(e){}
+  function inApp(){var u=navigator.userAgent||"";return /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|; wv\)|TikTok|musical_ly/i.test(u);}
+  function noTtsPop(kind,mid){var o=document.createElement("div");o.id="vc-pop";var and=/Android/i.test(navigator.userAgent||""),url=location.href;
+    var chrome="intent://"+location.host+location.pathname+location.search+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(url)+";end";
+    var h='<div class="box"><span class="big" style="animation:none">🔇</span>';
+    if(kind==="none")h+='<h3>Trình duyệt này không có giọng đọc</h3><p>Bạn đang mở web '+(inApp()?'<b>bên trong Zalo / Messenger / Facebook</b>':'bằng trình duyệt không hỗ trợ đọc')+'. Trên Android, trình duyệt kiểu này không đọc được tiếng Trung nên chưa chơi được 🔊 Nghe Ve Chai.</p>'
+      +'<p><b>Cách sửa:</b> mở web bằng <b>Chrome</b>'+(and?'':' hoặc <b>Safari</b>')+'. '+(inApp()?'Hoặc bấm <b>⋮</b> (góc trên bên phải) → <b>Mở bằng trình duyệt</b>. ':'')+'Mở xong nhớ <b>đăng nhập lại 1 lần</b> nha.</p>'
+      +'<div class="tbt">'+(and?'<a class="pb" href="'+chrome+'">🌐 Mở bằng Chrome</a>':'')+'<button class="pb g" id="vcp-cp">📋 Copy link web</button></div>';
+    else h+='<h3>Máy chưa đọc được tiếng Trung</h3><p>Chrome có giọng đọc, nhưng bộ đọc của máy (thường là <b>Samsung TTS</b>) chưa có <b>tiếng Trung</b>. Làm 1 lần là xong:</p>'
+      +'<p>1️⃣ Vào <b>CH Play</b>, cài / cập nhật <b>“Dịch vụ lời nói của Google”</b> (Speech Services by Google).<br>'
+      +'2️⃣ <b>Cài đặt</b> → <b>Quản lý chung</b> → <b>Ngôn ngữ</b> (hoặc <i>Ngôn ngữ và bàn phím</i>) → <b>Chuyển văn bản thành giọng nói</b>.<br>'
+      +'3️⃣ Mục <b>Công cụ ưu tiên</b>: chọn <b>Dịch vụ lời nói của Google</b>.<br>'
+      +'4️⃣ Bấm ⚙️ cạnh nó → <b>Cài đặt dữ liệu giọng nói</b> → tải <b>Tiếng Trung (Quan Thoại)</b>.<br>'
+      +'5️⃣ Tắt hẳn Chrome rồi mở lại web. Nhớ tắt chế độ im lặng và tăng âm lượng <b>phương tiện</b>.</p>'
+      +'<div class="tbt"><button class="pb" id="vcp-test">🔊 Thử loa</button>'+(mid?'':'<button class="pb g" id="vcp-try">▶️ Vẫn thử chơi</button>')+'</div><p id="vcp-res" style="text-align:center;font-weight:800"></p>';
+    h+='<button id="vcp-x" style="background:#fff">'+(mid?'Đóng — chơi tiếp':'Đóng — chọn trò khác')+'</button></div>';
+    o.innerHTML=h;document.body.appendChild(o);var close=function(){o.remove();};o.onclick=function(e){if(e.target===o)close();};$("vcp-x").onclick=close;
+    var cp=$("vcp-cp");if(cp)cp.onclick=function(){var done=function(){toast("Đã copy link! Mở Chrome rồi dán vào thanh địa chỉ nhé 🌐","success");};
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,fb);return;}}catch(e){}fb();
+      function fb(){var a=document.createElement("textarea");a.value=url;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){prompt("Copy link này rồi mở bằng Chrome:",url);}a.remove();}};
+    var te=$("vcp-test");if(te)te.onclick=function(){var r=$("vcp-res");if(r)r.textContent="Đang đọc “你好，同学们”…";
+      talk("你好，同学们",function(ok,why){var r2=$("vcp-res");if(r2)r2.innerHTML=ok?"✅ Máy đã phát được tiếng! Nếu vẫn không nghe thấy: tăng âm lượng phương tiện, tắt im lặng.":"❌ Chưa phát được ("+esc(why||"")+"). Làm theo các bước trên rồi thử lại.";});};
+    var tr=$("vcp-try");if(tr)tr.onclick=function(){close();st.ttsTry=1;var m=st.mode;st.mode="listen";startTripForce();st.mode=m;};}
   function later(f,ms){var id=T?T.qid:0;var h=setTimeout(function(){if(T&&!T.done&&T.qid===id)f();},ms);if(T)T.tm.push(h);return h;}
   function clearT(){if(T&&T.tm){T.tm.forEach(clearTimeout);T.tm=[];}}
   function onKey(e){if(!T||T.done||!$("vc-run"))return;
@@ -20186,15 +20228,29 @@ window.addEventListener("DOMContentLoaded", () => {
     later(function(){Array.prototype.forEach.call(document.querySelectorAll("#vr-q .mc"),function(x,j){x.classList.remove("dn");if(q.o[j]===q.w)x.classList.add("ok");});},RM?0:380);
     judge(ok,ok?500:900);}
   /* 🔊 Nghe Ve Chai: nghe đọc chữ, chọn chữ Hán (hoặc nghĩa) */
-  function talk(t){try{if(typeof speak==="function"){speak(t);return;}}catch(e){}try{var u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+  /* [v66] phát tiếng ổn định trên Android Chrome: chọn hẳn giọng tiếng Trung, không cancel() rồi speak() liền tay (Chrome Android nuốt câu),
+     theo dõi onstart: 2,5 giây không phát được => báo cb(false) để hiện hướng dẫn. */
+  function zhVoice(){try{var v=speechSynthesis.getVoices()||[],c=v.filter(function(x){var l=String(x.lang||"").replace(/_/g,"-").toLowerCase();return l.indexOf("zh")===0||l.indexOf("cmn")===0;});
+    return c.filter(function(x){return /cn|hans/i.test(String(x.lang).replace(/_/g,"-"));}).sort(function(a,b){return(/google/i.test(b.name)?1:0)-(/google/i.test(a.name)?1:0);})[0]||c[0]||null;}catch(e){return null;}}
+  var ttsOk=0,ttsFail=0;
+  function talk(t,cb){var ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance==="undefined"){if(cb)cb(false,"none");return;}
+    try{var u=new SpeechSynthesisUtterance(t),v=zhVoice(),started=false,busy=ss.speaking||ss.pending;u.lang=v?v.lang:"zh-CN";if(v)u.voice=v;u.rate=.85;u.volume=1;u.pitch=1;
+      u.onstart=function(){started=true;ttsOk++;if(cb)cb(true);};u.onerror=function(e){var er=e&&e.error;if(er==="interrupted"||er==="canceled")return;if(!started&&cb){cb(false,er||"error");cb=null;}};
+      if(busy)ss.cancel();setTimeout(function(){try{if(ss.paused)ss.resume();ss.speak(u);}catch(e){}},busy?150:0);
+      setTimeout(function(){if(!started&&cb){cb(false,"silent");cb=null;}},2500);}catch(e){if(cb)cb(false,"error");}}
+  /* mở khoá giọng đọc ngay trong lần chạm của học sinh (Android chặn phát tự động lần đầu) */
+  function ttsUnlock(){try{var ss=window.speechSynthesis;if(!ss)return;var u=new SpeechSynthesisUtterance("。");u.volume=0;u.rate=2;var v=zhVoice();if(v){u.voice=v;u.lang=v.lang;}else u.lang="zh-CN";ss.speak(u);}catch(e){}}
+  function listenSay(t){talk(t,function(ok,why){var rv=$("vr-rvl");if(ok){ttsFail=0;if(rv&&/Bật loa|không phát/.test(rv.textContent))rv.innerHTML="🔊 Nghe kỹ rồi chọn nha!";return;}
+    ttsFail++;if(rv&&T&&T.mode==="listen"&&!T.done)rv.innerHTML='🔇 Máy chưa phát được tiếng? <button class="spk" id="vr-fix" style="font-size:12px;padding:3px 10px">🔧 Cách sửa</button>';
+    var fx=$("vr-fix");if(fx)fx.onclick=function(){noTtsPop(window.speechSynthesis?"novoice":"none",true);};});}
   function qListen(){var q=mkQ(4,Math.random()<.7?1:0);T.q=q;var box=$("vr-q");
     box.innerHTML='<div class="qt">'+(q.t===1?"Nghe rồi chọn CHỮ HÁN vừa đọc":"Nghe rồi chọn NGHĨA của từ vừa đọc")+'</div><div class="qp radio-wrap"><div class="radio" id="vr-radio"><i class="rw r1"></i><i class="rw r2"></i><i class="rw r3"></i><span class="rd">📻</span><span class="nt n1">♪</span><span class="nt n2">♫</span><span class="nt n3">♪</span></div><div class="eq"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><button class="spk on" id="vr-spk">🔊 Nghe lại</button></div><div class="op">'
       +q.o.map(function(x,k){return'<button data-k="'+k+'" class="'+(q.t===1?"hz":"")+'">'+(q.t===1?esc(x.hanzi):esc(x.meaning))+'</button>';}).join("")+'</div><div class="rvl" id="vr-rvl">🔊 Bật loa lên nha!</div>';
     /* t=1: đáp án là chữ Hán; t=0: đáp án là nghĩa — answer() so q.o[k]===q.w nên dùng chung được */
     q.t=q.t===1?1:0;
-    $("vr-spk").onclick=function(){talk(q.w.hanzi);var b=$("vr-spk");if(b){b.classList.remove("on");void b.offsetWidth;b.classList.add("on");}playing();};
+    $("vr-spk").onclick=function(){listenSay(q.w.hanzi);var b=$("vr-spk");if(b){b.classList.remove("on");void b.offsetWidth;b.classList.add("on");}playing();};
     Array.prototype.forEach.call(box.querySelectorAll(".op button"),function(b){b.onclick=function(){answer(+b.getAttribute("data-k"),b);};});
-    talk(q.w.hanzi);playing();T.lock=false;}
+    listenSay(q.w.hanzi);playing();T.lock=false;}
   function playing(){var r=$("vr-radio");if(!r)return;r.classList.remove("on");void r.offsetWidth;r.classList.add("on");clearTimeout(r._t);r._t=setTimeout(function(){r.classList.remove("on");},1800);}
   /* chấm 1 câu — dùng chung cho cả 5 trò */
   function judge(ok,extra){if(!T||T.done)return;T.lock=true;
